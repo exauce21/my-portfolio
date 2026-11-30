@@ -602,11 +602,11 @@ body.menu-open { overflow: hidden; }
 }
 .marquee__track { display: inline-flex; animation: marquee 38s linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
-.marquee__group { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; }
+.marquee__group { display: inline-flex; align-items: center; gap: 16px; padding-right: 16px; }
 .marquee__group span {
-  font: italic 400 clamp(30px, 3.6vw, 60px)/1 var(--f-serif);
+  font: 300 clamp(15px, 1.25vw, 22px)/1 var(--f-sans); letter-spacing: -.01em;
 }
-.marquee__group i { font: 400 clamp(30px, 3.6vw, 60px)/1 var(--f-serif); }
+.marquee__group i { font: 300 clamp(15px, 1.25vw, 22px)/1 var(--f-sans); font-style: normal; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* 11. Clients ----------------------------------------------------------------- */
