@@ -167,6 +167,35 @@
     document.addEventListener('pointerleave', function () { last = null; });
   }
 
+  /* ---------- Bandeau défilant infini ----------
+     Répète le contenu jusqu'à dépasser la largeur de l'écran, puis le double :
+     l'animation (translateX -50%) boucle alors sans vide, à vitesse constante. */
+  function initMarquee() {
+    EY.$$('.marquee__track').forEach(function (track) {
+      var groups = EY.$$('.marquee__group', track);
+      if (!groups.length) return;
+      var base = groups[0].innerHTML;
+      groups.slice(1).forEach(function (g) { g.remove(); });
+      var group = groups[0];
+      function build() {
+        group.innerHTML = base;
+        var guard = 0;
+        while (group.scrollWidth < window.innerWidth * 1.2 && guard++ < 20) group.insertAdjacentHTML('beforeend', base);
+        var twin = track.querySelector('.marquee__group + .marquee__group');
+        if (twin) twin.remove();
+        track.appendChild(group.cloneNode(true));
+        track.style.animationDuration = Math.max(12, group.scrollWidth / 70) + 's'; // ~70 px/s
+      }
+      build();
+      var w = window.innerWidth, t = null;
+      window.addEventListener('resize', function () {
+        if (window.innerWidth === w) return;
+        w = window.innerWidth; clearTimeout(t); t = setTimeout(build, 200);
+      });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+    });
+  }
+
   /* ---------- Split des titres en mots ---------- */
   EY.split = function (el) {
     if (el.dataset.splitDone) return;
@@ -309,6 +338,7 @@
     initMenu();
     initNavScramble();
     initCursorTrail();
+    initMarquee();
     initCopy();
     initCounts();
     initRecos();
