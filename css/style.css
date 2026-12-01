@@ -694,11 +694,12 @@ body.menu-open { overflow: hidden; }
 .reco__li { display: inline-flex; align-items: center; gap: 6px; }
 
 /* 13. Contact / footer ------------------------------------------------------- */
-/* Curseur au logo « ey » : en-têtes de pages (fond clair) et contact (fond sombre).
+/* Curseur au logo « ey » : en-têtes de pages (fond clair) et footer (fond sombre).
    Liens et boutons gardent la main habituelle. Point actif au centre du logo. */
 @media (hover: hover) and (pointer: fine) {
   .hero, .page-hero, .case-hero, .e404 { cursor: url("../assets/img/cursor-ey.svg") 32 32, auto; }
   .contact { cursor: url("../assets/img/cursor-ey-light.svg") 32 32, auto; }
+  .footer__talk { cursor: pointer; }
 }
 .cursor-trail {
   position: fixed; left: 0; top: 0; z-index: 58;
@@ -708,45 +709,45 @@ body.menu-open { overflow: hidden; }
 }
 .cursor-trail--light { background-image: url("../assets/img/cursor-ey-light.svg"); }
 
-.contact {
+/* Footer (inspiré d'avec anni) : bandeau « Parlons-en », signature géante, barre d'infos */
+.footer {
   margin-top: var(--section-pad);
   background: var(--ink); color: var(--paper);
-  padding-top: clamp(88px, 10vw, 160px);
   overflow: hidden;
 }
-.contact .label-row { border-top-color: var(--rule-inv); }
-.contact .muted { color: rgba(238, 237, 233, .66); }
-.contact__title {
-  margin-top: clamp(28px, 4vw, 56px);
-  font: 400 clamp(64px, 12.5vw, 232px)/.84 var(--f-serif);
-  letter-spacing: -.025em;
+.footer .muted { color: rgba(238, 237, 233, .5); }
+.footer__talk.marquee {
+  display: block; padding: clamp(28px, 3vw, 44px) 0;
+  border: 0; -webkit-mask-image: none; mask-image: none;
 }
-.contact__title em { font-style: italic; }
-.contact__mail {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px;
-  margin-top: clamp(40px, 5vw, 72px);
+.footer__talk .marquee__group { gap: clamp(24px, 2.4vw, 36px); padding-right: clamp(24px, 2.4vw, 36px); }
+.footer__talk .marquee__group .footer__big {
+  font: 400 clamp(40px, 4.2vw, 64px)/1 var(--f-sans); letter-spacing: -.035em;
 }
-.contact__mail a {
-  font: 400 clamp(28px, 4.4vw, 76px)/1 var(--f-sans); letter-spacing: -.03em;
+.footer__talk .marquee__group .footer__small {
+  width: 22em; white-space: normal;
+  font: 400 clamp(14px, 1.1vw, 17px)/1.3 var(--f-sans); letter-spacing: -.005em;
 }
-.copy {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 12px 8px; border: 1px solid var(--rule-inv); border-radius: 999px;
-  transition: background-color .3s var(--ease), color .3s var(--ease);
+.footer__talk:hover .footer__big { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+
+.footer__word {
+  padding: clamp(80px, 12vw, 200px) var(--gutter) 0;
+  line-height: .8; white-space: nowrap;
 }
-.copy:hover { background: var(--paper); color: var(--ink); }
-.copy.is-done { background: var(--paper); border-color: var(--paper); color: var(--ink); }
-.contact__grid { margin-top: clamp(56px, 7vw, 112px); row-gap: 32px; }
-.contact__cell { grid-column: span 3; border-top: 1px solid var(--rule-inv); padding-top: 12px; }
-.contact__cell ul { margin-top: 14px; display: grid; gap: 4px; font-size: 17px; }
-.contact__cell a { display: inline-flex; align-items: center; gap: 6px; }
-.contact .marquee { margin-top: clamp(64px, 8vw, 128px); border-color: var(--rule-inv); }
-.footer-bar {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-  padding-top: 18px; padding-bottom: 22px;
-  color: rgba(238, 237, 233, .66);
+.footer__word span {
+  display: inline-block;
+  font: 500 18vw/.8 var(--f-sans); letter-spacing: -.06em;
 }
-.footer-bar a:hover { color: var(--paper); }
+
+.footer__bar {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px var(--gap);
+  align-items: end;
+  padding-top: clamp(32px, 3.5vw, 48px); padding-bottom: clamp(20px, 2vw, 28px);
+  font-size: 15px; line-height: 1.5;
+}
+.footer__bar a:hover { color: var(--paper); }
+.footer__social { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: center; }
+.footer__legal { text-align: right; }
 
 /* 14. Page projets ------------------------------------------------------------ */
 .page-hero { padding-top: calc(var(--header-h) + clamp(56px, 8vw, 120px)); }
@@ -1012,7 +1013,9 @@ html.is-preloading .preloader { display: block; }
   .clients__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .recos__aside { grid-column: 1 / -1; position: static; margin-bottom: 48px; }
   .recos__list { grid-column: 1 / -1; }
-  .contact__cell { grid-column: span 6; }
+  .footer__bar { grid-template-columns: 1fr 1fr; }
+  .footer__social { justify-content: flex-end; }
+  .footer__legal { grid-column: 1 / -1; display: flex; justify-content: space-between; text-align: left; }
   .case-body__label { grid-column: 1 / -1; }
   .case-body__text { grid-column: 1 / span 8; }
   .case-body__list { grid-column: 9 / -1; }
@@ -1062,7 +1065,8 @@ html.is-preloading .preloader { display: block; }
   .client figcaption { display: none; }
   .reco { grid-template-columns: 1fr; }
   .reco__idx { padding: 0 0 12px; }
-  .contact__cell { grid-column: 1 / -1; }
+  .footer__bar { grid-template-columns: 1fr; }
+  .footer__social { justify-content: flex-start; }
   .service__list li { grid-template-columns: 1fr; gap: 2px; }
   .service__list li > span:last-child { text-align: left; color: var(--muted); }
   .work__link { grid-template-columns: 52px minmax(0, 1fr) 16px; row-gap: 8px; }

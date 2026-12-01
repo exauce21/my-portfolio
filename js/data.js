@@ -7,7 +7,8 @@
         (01.webp, 01-sm.webp, 02.webp, 02-sm.webp …)
      2. Ajouter une entrée ci-dessous avec kind: "brand" et images: <nombre>.
    Ajouter un projet "web" :
-     Ajouter une entrée avec kind: "web", url et images: 0 (pas de captures).
+     1. Déposer assets/img/web/<slug>-1.webp (+ -1-sm.webp), -2 …
+     2. Ajouter une entrée avec kind: "web", url et images: <nombre>.
 
    Traduction anglaise : ajouter le projet dans EN (plus bas, même slug).
 
@@ -55,8 +56,11 @@ window.PORTFOLIO = (function () {
         { label: 'teenational.ca', url: 'https://teenational.ca/' },
         { label: 'guide.teenational.ca', url: 'https://guide.teenational.ca/' }
       ],
-      /* Inclut des sites web réalisés (filtre « Sites web ») */
-      hasWeb: true
+      /* Sites réalisés : captures dans assets/img/web/<slug>-<n>.webp */
+      sites: [
+        { slug: 'teenational', label: 'Site national', images: 2 },
+        { slug: 'guide-tee', label: 'Guide interactif', images: 2 }
+      ]
     },
     {
       slug: 'sephis',
@@ -212,7 +216,7 @@ window.PORTFOLIO = (function () {
       client: 'David Banga',
       sector: 'Photographie - Dakar',
       tags: ['ui', 'dev'],
-      images: 0,
+      images: 2,
       url: 'https://davidbanga.studio/',
       stack: ['HTML', 'CSS', 'JavaScript'],
       summary: 'Un portfolio sombre et éditorial pour un photographe basé à Dakar.',
@@ -228,7 +232,7 @@ window.PORTFOLIO = (function () {
       client: 'Pin Africa',
       sector: 'Médias - Formation',
       tags: ['ui', 'dev'],
-      images: 0,
+      images: 2,
       url: 'https://acquire.pin-africa.com/',
       stack: ['HTML', 'CSS', 'JavaScript'],
       summary: 'L’initiative de formation au journalisme de Pin Africa, racontée en un site.',
@@ -245,7 +249,7 @@ window.PORTFOLIO = (function () {
       client: 'Pin Africa',
       sector: 'Média digital',
       tags: ['ui', 'dev'],
-      images: 0,
+      images: 2,
       url: 'https://pin-africa.com/',
       stack: ['HTML', 'CSS', 'JavaScript'],
       summary: '« Stories that shape Africa » : l’archive vivante d’un média digital africain.',
@@ -596,12 +600,31 @@ window.PORTFOLIO = (function () {
       });
       p.images = p.gallery.length;
     }
-    /* Les projets "web" n'ont pas de visuels (pas de captures d'écran) */
-    for (var k = 1; k <= (p.collection || p.kind === 'web' ? 0 : p.images); k++) {
-      p.gallery.push({
-        lg: 'assets/img/projets/' + p.slug + '/' + pad(k) + '.webp',
-        sm: 'assets/img/projets/' + p.slug + '/' + pad(k) + '-sm.webp',
-        w: 1050, h: 1400
+    for (var k = 1; k <= (p.collection ? 0 : p.images); k++) {
+      if (p.kind === 'web') {
+        p.gallery.push({
+          lg: 'assets/img/web/' + p.slug + '-' + k + '.webp',
+          sm: 'assets/img/web/' + p.slug + '-' + k + '-sm.webp',
+          w: 1440, h: 900
+        });
+      } else {
+        p.gallery.push({
+          lg: 'assets/img/projets/' + p.slug + '/' + pad(k) + '.webp',
+          sm: 'assets/img/projets/' + p.slug + '/' + pad(k) + '-sm.webp',
+          w: 1050, h: 1400
+        });
+      }
+    }
+    /* Captures des sites réalisés (projet fusionné, ex. RNTÉÉ) */
+    if (p.sites) {
+      p.sites.forEach(function (site) {
+        for (var m = 1; m <= site.images; m++) {
+          p.gallery.push({
+            lg: 'assets/img/web/' + site.slug + '-' + m + '.webp',
+            sm: 'assets/img/web/' + site.slug + '-' + m + '-sm.webp',
+            w: 1440, h: 900, web: true, label: site.label
+          });
+        }
       });
     }
     p.cover = p.gallery[0];
