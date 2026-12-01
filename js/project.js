@@ -62,9 +62,7 @@
       '<figcaption class="mono">' + (g.label ? EY.esc(EY.t(g.label)) + ' - ' : '') + (i + 1 < 10 ? '0' : '') + (i + 1) + ' / ' + (p.gallery.length < 10 ? '0' : '') + p.gallery.length + '</figcaption>' +
     '</figure>';
   }
-  /* Visuels de marque (grille 3 colonnes), puis captures de sites en pleine largeur */
-  var galleryHTML = p.gallery.map(function (g, i) { return g.web ? '' : itemHTML(g, i); }).join('');
-  var sitesHTML = p.gallery.map(function (g, i) { return g.web ? itemHTML(g, i) : ''; }).join('');
+  var galleryHTML = p.gallery.map(itemHTML).join('');
 
   /* ---------- Projets liés ---------- */
   var relatedHTML = '';
@@ -103,8 +101,7 @@
         '<div class="case-body__list" data-reveal style="--d:200"><p class="mono muted" style="margin-bottom:12px">Livrables</p><ul>' +
           p.deliverables.map(function (d) { return '<li>' + EY.esc(d) + '</li>'; }).join('') + '</ul></div>' +
       '</div>' +
-      (galleryHTML ? '<div class="gallery' + (isWeb ? ' gallery--web' : '') + (cols === 2 ? ' gallery--2' : '') + '">' + galleryHTML + '</div>' : '') +
-      (sitesHTML ? '<div class="gallery gallery--web">' + sitesHTML + '</div>' : '') +
+      (galleryHTML ? '<div class="gallery' + (cols === 2 ? ' gallery--2' : '') + '">' + galleryHTML + '</div>' : '') +
       (isWeb ? '<p style="margin-top:24px"><a class="btn" href="' + p.url + '" target="_blank" rel="noopener">Visiter le site ' + EY.icon.out + '</a></p>' : '') +
     '</section>' +
     relatedHTML +

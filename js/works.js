@@ -49,7 +49,7 @@
     /* all : tout - brand : identités - ui : projets UI & Dev - web : sites web */
     var match = function (p, f) {
       if (f === 'all') return true;
-      if (f === 'web') return p.kind === 'web' || !!p.sites;
+      if (f === 'web') return p.kind === 'web' || !!p.hasWeb;
       return p.tags.indexOf(f) > -1;
     };
     var apply = function (tag, push) {
@@ -135,6 +135,7 @@
 
   function enter(p) {
     if (current === p) return;
+    if (!p.gallery.length) { leave(); return; }
     current = p;
     prev.classList.toggle('is-web', p.kind === 'web');
     label.textContent = EY.t(p.name + ' - ' + p.gallery.length + ' visuels');
