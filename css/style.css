@@ -24,21 +24,6 @@
 
 /* 01. Fonts - auto-hébergées (pas d'appel à Google Fonts) ------------------ */
 @font-face {
-  font-family: 'Libre Caslon Condensed';
-  src: url('../assets/fonts/libre-caslon-condensed-latin-400-normal.woff2') format('woff2');
-  font-weight: 400; font-style: normal; font-display: swap;
-}
-@font-face {
-  font-family: 'Libre Caslon Condensed';
-  src: url('../assets/fonts/libre-caslon-condensed-latin-400-italic.woff2') format('woff2');
-  font-weight: 400; font-style: italic; font-display: swap;
-}
-@font-face {
-  font-family: 'Libre Caslon Condensed';
-  src: url('../assets/fonts/libre-caslon-condensed-latin-500-normal.woff2') format('woff2');
-  font-weight: 500; font-style: normal; font-display: swap;
-}
-@font-face {
   font-family: 'Geist';
   src: url('../assets/fonts/geist-latin-wght-normal.woff2') format('woff2-variations');
   font-weight: 100 900; font-style: normal; font-display: swap;
@@ -60,7 +45,8 @@
   --rule-strong: rgba(15, 15, 15, .55);
   --rule-inv: rgba(238, 237, 233, .18);
 
-  --f-serif: 'Libre Caslon Condensed', 'Times New Roman', Georgia, serif;
+  /* Titres : même famille que le texte (Geist), plus de serif sur le site */
+  --f-serif: 'Geist', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --f-sans: 'Geist', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --f-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -120,6 +106,7 @@ h1, h2, h3, h4 { font-weight: 400; }
 }
 .muted { color: var(--muted); }
 .serif { font-family: var(--f-serif); }
+em, i, cite { font-style: normal; } /* pas d’italique sur le site */
 .container { padding-inline: var(--gutter); }
 .grid {
   display: grid;
@@ -346,7 +333,7 @@ body.menu-open { overflow: hidden; }
   max-width: min(23ch, calc(50vw - min(84svh, 980px) * .508 - var(--gutter) - 48px));
   font: 400 clamp(20px, 1.85vw, 30px)/1.1 var(--f-serif);
 }
-.hero__statement em { font-style: italic; }
+.hero__statement em { font-style: normal; }
 .hero__facts { justify-self: end; text-align: right; display: grid; gap: 4px; }
 .hero__facts li { display: flex; justify-content: flex-end; gap: 10px; }
 .hero__facts li span:first-child { color: var(--muted); }
@@ -363,10 +350,10 @@ body.menu-open { overflow: hidden; }
 .section__head { margin-bottom: clamp(40px, 6vw, 96px); }
 .section__title {
   margin-top: clamp(28px, 4vw, 56px);
-  font: 400 clamp(56px, 9.5vw, 168px)/.86 var(--f-serif);
+  font: 400 clamp(42px, 9.5vw, 168px)/.86 var(--f-serif);
   letter-spacing: -.02em;
 }
-.section__title em { font-style: italic; }
+.section__title em { font-style: normal; }
 .section__title sup {
   font: 400 11px/1 var(--f-mono); letter-spacing: .03em;
   vertical-align: top; position: relative; top: .5em; margin-left: .4em;
@@ -380,7 +367,7 @@ body.menu-open { overflow: hidden; }
   letter-spacing: -.012em;
   text-wrap: balance;
 }
-.about__statement em { font-style: italic; }
+.about__statement em { font-style: normal; }
 .chip {
   display: inline-block; vertical-align: middle;
   width: 1.6em; height: .82em; margin: -.1em .12em 0;
@@ -400,7 +387,7 @@ body.menu-open { overflow: hidden; }
 .about-panel:last-child { padding-right: 0; }
 .about-panel__head { display: flex; align-items: baseline; gap: 14px; margin-bottom: clamp(32px, 4vw, 64px); }
 .about-panel__head span { color: rgba(238, 237, 233, .5); }
-.about-panel__head h3 { font: italic 400 clamp(40px, 3.6vw, 64px)/.95 var(--f-serif); letter-spacing: -.02em; }
+.about-panel__head h3 { font: 400 clamp(40px, 3.6vw, 64px)/.95 var(--f-serif); letter-spacing: -.02em; }
 .about-panel p { font-size: 16px; line-height: 1.6; color: rgba(238, 237, 233, .7); }
 .about-panel p + p { margin-top: 1em; }
 .about-panel .about-panel__lead {
@@ -644,7 +631,7 @@ body.menu-open { overflow: hidden; }
   padding: 16px; gap: 8px;
   background: var(--ink); color: var(--paper);
 }
-.client--cta strong { font: italic 400 clamp(24px, 2.3vw, 38px)/1 var(--f-serif); text-transform: none; letter-spacing: -.01em; }
+.client--cta strong { font: 400 clamp(24px, 2.3vw, 38px)/1 var(--f-serif); text-transform: none; letter-spacing: -.01em; }
 .client--cta:hover { background: var(--paper); color: var(--ink); }
 
 /* 12. Recommandations -------------------------------------------------------- */
@@ -694,11 +681,12 @@ body.menu-open { overflow: hidden; }
 .reco__li { display: inline-flex; align-items: center; gap: 6px; }
 
 /* 13. Contact / footer ------------------------------------------------------- */
-/* Curseur au logo « ey » : en-têtes de pages (fond clair) et contact (fond sombre).
+/* Curseur au logo « ey » : en-têtes de pages (fond clair) et footer (fond sombre).
    Liens et boutons gardent la main habituelle. Point actif au centre du logo. */
 @media (hover: hover) and (pointer: fine) {
   .hero, .page-hero, .case-hero, .e404 { cursor: url("../assets/img/cursor-ey.svg") 32 32, auto; }
   .contact { cursor: url("../assets/img/cursor-ey-light.svg") 32 32, auto; }
+  .footer__talk { cursor: pointer; }
 }
 .cursor-trail {
   position: fixed; left: 0; top: 0; z-index: 58;
@@ -708,45 +696,45 @@ body.menu-open { overflow: hidden; }
 }
 .cursor-trail--light { background-image: url("../assets/img/cursor-ey-light.svg"); }
 
-.contact {
+/* Footer (inspiré d'avec anni) : bandeau « Parlons-en », signature géante, barre d'infos */
+.footer {
   margin-top: var(--section-pad);
   background: var(--ink); color: var(--paper);
-  padding-top: clamp(88px, 10vw, 160px);
   overflow: hidden;
 }
-.contact .label-row { border-top-color: var(--rule-inv); }
-.contact .muted { color: rgba(238, 237, 233, .66); }
-.contact__title {
-  margin-top: clamp(28px, 4vw, 56px);
-  font: 400 clamp(64px, 12.5vw, 232px)/.84 var(--f-serif);
-  letter-spacing: -.025em;
+.footer .muted { color: rgba(238, 237, 233, .5); }
+.footer__talk.marquee {
+  display: block; padding: clamp(28px, 3vw, 44px) 0;
+  border: 0; -webkit-mask-image: none; mask-image: none;
 }
-.contact__title em { font-style: italic; }
-.contact__mail {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px;
-  margin-top: clamp(40px, 5vw, 72px);
+.footer__talk .marquee__group { gap: clamp(24px, 2.4vw, 36px); padding-right: clamp(24px, 2.4vw, 36px); }
+.footer__talk .marquee__group .footer__big {
+  font: 400 clamp(40px, 4.2vw, 64px)/1 var(--f-sans); letter-spacing: -.035em;
 }
-.contact__mail a {
-  font: 400 clamp(28px, 4.4vw, 76px)/1 var(--f-sans); letter-spacing: -.03em;
+.footer__talk .marquee__group .footer__small {
+  width: 22em; white-space: normal;
+  font: 400 clamp(14px, 1.1vw, 17px)/1.3 var(--f-sans); letter-spacing: -.005em;
 }
-.copy {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 9px 12px 8px; border: 1px solid var(--rule-inv); border-radius: 999px;
-  transition: background-color .3s var(--ease), color .3s var(--ease);
+.footer__talk:hover .footer__big { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+
+.footer__word {
+  padding: clamp(80px, 12vw, 200px) var(--gutter) 0;
+  line-height: .8; white-space: nowrap;
 }
-.copy:hover { background: var(--paper); color: var(--ink); }
-.copy.is-done { background: var(--paper); border-color: var(--paper); color: var(--ink); }
-.contact__grid { margin-top: clamp(56px, 7vw, 112px); row-gap: 32px; }
-.contact__cell { grid-column: span 3; border-top: 1px solid var(--rule-inv); padding-top: 12px; }
-.contact__cell ul { margin-top: 14px; display: grid; gap: 4px; font-size: 17px; }
-.contact__cell a { display: inline-flex; align-items: center; gap: 6px; }
-.contact .marquee { margin-top: clamp(64px, 8vw, 128px); border-color: var(--rule-inv); }
-.footer-bar {
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-  padding-top: 18px; padding-bottom: 22px;
-  color: rgba(238, 237, 233, .66);
+.footer__word span {
+  display: inline-block;
+  font: 500 18vw/.8 var(--f-sans); letter-spacing: -.06em;
 }
-.footer-bar a:hover { color: var(--paper); }
+
+.footer__bar {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px var(--gap);
+  align-items: end;
+  padding-top: clamp(32px, 3.5vw, 48px); padding-bottom: clamp(20px, 2vw, 28px);
+  font-size: 15px; line-height: 1.5;
+}
+.footer__bar a:hover { color: var(--paper); }
+.footer__social { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: center; }
+.footer__legal { text-align: right; }
 
 /* 14. Page projets ------------------------------------------------------------ */
 .page-hero { padding-top: calc(var(--header-h) + clamp(56px, 8vw, 120px)); }
@@ -936,7 +924,7 @@ body.menu-open { overflow: hidden; }
 
 /* 16. 404 ---------------------------------------------------------------------- */
 .e404 { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 28px; padding: 120px var(--gutter) var(--gutter); }
-.e404 h1 { font: italic 400 clamp(140px, 32vw, 520px)/.78 var(--f-serif); letter-spacing: -.04em; }
+.e404 h1 { font: 400 clamp(140px, 32vw, 520px)/.78 var(--f-serif); letter-spacing: -.04em; }
 
 /* 17. Animations & reveal ------------------------------------------------------ */
 
@@ -1012,7 +1000,9 @@ html.is-preloading .preloader { display: block; }
   .clients__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .recos__aside { grid-column: 1 / -1; position: static; margin-bottom: 48px; }
   .recos__list { grid-column: 1 / -1; }
-  .contact__cell { grid-column: span 6; }
+  .footer__bar { grid-template-columns: 1fr 1fr; }
+  .footer__social { justify-content: flex-end; }
+  .footer__legal { grid-column: 1 / -1; display: flex; justify-content: space-between; text-align: left; }
   .case-body__label { grid-column: 1 / -1; }
   .case-body__text { grid-column: 1 / span 8; }
   .case-body__list { grid-column: 9 / -1; }
@@ -1062,7 +1052,8 @@ html.is-preloading .preloader { display: block; }
   .client figcaption { display: none; }
   .reco { grid-template-columns: 1fr; }
   .reco__idx { padding: 0 0 12px; }
-  .contact__cell { grid-column: 1 / -1; }
+  .footer__bar { grid-template-columns: 1fr; }
+  .footer__social { justify-content: flex-start; }
   .service__list li { grid-template-columns: 1fr; gap: 2px; }
   .service__list li > span:last-child { text-align: left; color: var(--muted); }
   .work__link { grid-template-columns: 52px minmax(0, 1fr) 16px; row-gap: 8px; }

@@ -20,6 +20,8 @@
   var pool = [];
   P.projects.forEach(function (p) {
     p.gallery.forEach(function (g) {
+      /* Les captures de sites restent sur les pages projets, pas dans le hero */
+      if (p.kind === 'web' || g.web) return;
       pool.push({ src: g.sm, w: g.w, h: g.h, name: p.name, kind: p.kind });
     });
   });

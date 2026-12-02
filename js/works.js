@@ -135,6 +135,7 @@
 
   function enter(p) {
     if (current === p) return;
+    if (!p.gallery.length) { leave(); return; }
     current = p;
     prev.classList.toggle('is-web', p.kind === 'web');
     label.textContent = EY.t(p.name + ' - ' + p.gallery.length + ' visuels');

@@ -190,6 +190,9 @@
 
     /* Contact & pied de page */
     'Un projet en tête ?': 'A project in mind?',
+    'Un projet en tête ? Le premier échange sert justement à y voir clair.': 'A project in mind? That’s exactly what the first conversation is for.',
+    'Écrire à': 'Write to',
+    'Appeler au': 'Call',
     'Parlons-en.': 'Let’s talk.',
     'Copier l’adresse': 'Copy address',
     'Copié !': 'Copied!',

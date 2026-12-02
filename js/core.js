@@ -170,6 +170,23 @@
   /* ---------- Bandeau défilant infini ----------
      Répète le contenu jusqu'à dépasser la largeur de l'écran, puis le double :
      l'animation (translateX -50%) boucle alors sans vide, à vitesse constante. */
+  /* Texte ajusté à la largeur de son conteneur (signature géante du footer) */
+  function initFitText() {
+    EY.$$('[data-fit]').forEach(function (el) {
+      var box = el.parentElement;
+      function fit() {
+        el.style.fontSize = '100px';
+        var cs = getComputedStyle(box);
+        var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        el.style.fontSize = (100 * avail / el.getBoundingClientRect().width) + 'px';
+      }
+      fit();
+      var w = window.innerWidth;
+      window.addEventListener('resize', function () { if (window.innerWidth !== w) { w = window.innerWidth; fit(); } });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    });
+  }
+
   function initMarquee() {
     EY.$$('.marquee__track').forEach(function (track) {
       var groups = EY.$$('.marquee__group', track);
@@ -339,6 +356,7 @@
     initNavScramble();
     initCursorTrail();
     initMarquee();
+    initFitText();
     initCopy();
     initCounts();
     initRecos();
