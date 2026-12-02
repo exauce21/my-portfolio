@@ -106,6 +106,7 @@ h1, h2, h3, h4 { font-weight: 400; }
 }
 .muted { color: var(--muted); }
 .serif { font-family: var(--f-serif); }
+em, i, cite { font-style: normal; } /* pas d’italique sur le site */
 .container { padding-inline: var(--gutter); }
 .grid {
   display: grid;
@@ -332,7 +333,7 @@ body.menu-open { overflow: hidden; }
   max-width: min(23ch, calc(50vw - min(84svh, 980px) * .508 - var(--gutter) - 48px));
   font: 400 clamp(20px, 1.85vw, 30px)/1.1 var(--f-serif);
 }
-.hero__statement em { font-style: italic; }
+.hero__statement em { font-style: normal; }
 .hero__facts { justify-self: end; text-align: right; display: grid; gap: 4px; }
 .hero__facts li { display: flex; justify-content: flex-end; gap: 10px; }
 .hero__facts li span:first-child { color: var(--muted); }
@@ -352,7 +353,7 @@ body.menu-open { overflow: hidden; }
   font: 400 clamp(42px, 9.5vw, 168px)/.86 var(--f-serif);
   letter-spacing: -.02em;
 }
-.section__title em { font-style: italic; }
+.section__title em { font-style: normal; }
 .section__title sup {
   font: 400 11px/1 var(--f-mono); letter-spacing: .03em;
   vertical-align: top; position: relative; top: .5em; margin-left: .4em;
@@ -366,7 +367,7 @@ body.menu-open { overflow: hidden; }
   letter-spacing: -.012em;
   text-wrap: balance;
 }
-.about__statement em { font-style: italic; }
+.about__statement em { font-style: normal; }
 .chip {
   display: inline-block; vertical-align: middle;
   width: 1.6em; height: .82em; margin: -.1em .12em 0;
@@ -386,7 +387,7 @@ body.menu-open { overflow: hidden; }
 .about-panel:last-child { padding-right: 0; }
 .about-panel__head { display: flex; align-items: baseline; gap: 14px; margin-bottom: clamp(32px, 4vw, 64px); }
 .about-panel__head span { color: rgba(238, 237, 233, .5); }
-.about-panel__head h3 { font: italic 400 clamp(40px, 3.6vw, 64px)/.95 var(--f-serif); letter-spacing: -.02em; }
+.about-panel__head h3 { font: 400 clamp(40px, 3.6vw, 64px)/.95 var(--f-serif); letter-spacing: -.02em; }
 .about-panel p { font-size: 16px; line-height: 1.6; color: rgba(238, 237, 233, .7); }
 .about-panel p + p { margin-top: 1em; }
 .about-panel .about-panel__lead {
@@ -630,7 +631,7 @@ body.menu-open { overflow: hidden; }
   padding: 16px; gap: 8px;
   background: var(--ink); color: var(--paper);
 }
-.client--cta strong { font: italic 400 clamp(24px, 2.3vw, 38px)/1 var(--f-serif); text-transform: none; letter-spacing: -.01em; }
+.client--cta strong { font: 400 clamp(24px, 2.3vw, 38px)/1 var(--f-serif); text-transform: none; letter-spacing: -.01em; }
 .client--cta:hover { background: var(--paper); color: var(--ink); }
 
 /* 12. Recommandations -------------------------------------------------------- */
@@ -923,7 +924,7 @@ body.menu-open { overflow: hidden; }
 
 /* 16. 404 ---------------------------------------------------------------------- */
 .e404 { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 28px; padding: 120px var(--gutter) var(--gutter); }
-.e404 h1 { font: italic 400 clamp(140px, 32vw, 520px)/.78 var(--f-serif); letter-spacing: -.04em; }
+.e404 h1 { font: 400 clamp(140px, 32vw, 520px)/.78 var(--f-serif); letter-spacing: -.04em; }
 
 /* 17. Animations & reveal ------------------------------------------------------ */
 
