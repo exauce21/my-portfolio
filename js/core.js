@@ -275,7 +275,7 @@
         var twin = track.querySelector('.marquee__group + .marquee__group');
         if (twin) twin.remove();
         track.appendChild(group.cloneNode(true));
-        track.style.animationDuration = Math.max(12, group.scrollWidth / 70) + 's'; // ~70 px/s
+        track.style.animationDuration = Math.max(30, group.scrollWidth / 25) + 's'; // ~25 px/s
       }
       build();
       var w = window.innerWidth, t = null;
