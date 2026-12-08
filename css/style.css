@@ -264,7 +264,6 @@ body.menu-open { overflow: hidden; }
   -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, #000 35%, transparent 100%);
   mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, #000 35%, transparent 100%);
 }
-.hero__dots.is-live { background-image: none; }   /* grille dessinée en canvas (js/wordsearch.js) */
 .hero__frame {
   position: absolute; z-index: 5; pointer-events: none;
   inset: calc(var(--header-h) + 12px) var(--gutter) var(--gutter);
@@ -715,16 +714,24 @@ body.menu-open { overflow: hidden; }
 .reco__li { display: inline-flex; align-items: center; gap: 6px; }
 
 /* 13. Contact / footer ------------------------------------------------------- */
-/* Curseur au logo « ey » : en-têtes de pages (fond clair) et footer (fond sombre).
-   Liens et boutons gardent la main habituelle. Point actif au centre du logo. */
+/* Pointeur normal + logo « ey » qui le suit (version claire sur le footer sombre).
+   Traînée de logos seulement dans les en-têtes et le footer. */
 @media (hover: hover) and (pointer: fine) {
-  .hero, .page-hero, .case-hero, .e404 { cursor: url("../assets/img/cursor-ey.svg") 32 32, auto; }
-  .contact { cursor: url("../assets/img/cursor-ey-light.svg") 32 32, auto; }
   .footer__talk { cursor: pointer; }
 }
+/* Logo qui suit le pointeur (js/core.js) */
+.cursor-logo {
+  position: fixed; left: 0; top: 0; z-index: 59;
+  width: 36px; height: 36px; opacity: 0;
+  background: url("../assets/img/cursor-ey.svg") center / contain no-repeat;
+  pointer-events: none; will-change: transform;
+  transition: opacity .3s var(--ease);
+}
+.cursor-logo.is-visible { opacity: 1; }
+.cursor-logo--light { background-image: url("../assets/img/cursor-ey-light.svg"); }
 .cursor-trail {
   position: fixed; left: 0; top: 0; z-index: 58;
-  width: 64px; height: 64px; opacity: 0;
+  width: 36px; height: 36px; opacity: 0;
   background: url("../assets/img/cursor-ey.svg") center / contain no-repeat;
   pointer-events: none; will-change: transform, opacity;
 }

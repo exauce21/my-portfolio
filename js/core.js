@@ -129,42 +129,68 @@
     });
   }
 
-  /* ---------- Curseur logo : traînée ----------
-     Dans les zones au curseur « ey » (en-têtes, contact), de petits logos
-     se déposent derrière la souris puis s'effacent. */
+  /* ---------- Logo qui suit le pointeur ----------
+     Le pointeur normal reste visible ; le logo « ey » le suit, décalé en bas à
+     droite. Dans les zones mises en avant (en-têtes, contact), le logo laisse
+     en plus une traînée de petits logos qui s'effacent. */
   var CURSOR_ZONES = '.hero, .page-hero, .case-hero, .e404, .contact';
   function initCursorTrail() {
-    if (!canHover || reduceMotion || !Element.prototype.animate) return;
-    if (!document.querySelector(CURSOR_ZONES)) return;
-    var POOL = 48, STEP = 12, SIZE = 64; // SIZE = taille du curseur (64px)
+    if (!canHover || !Element.prototype.animate) return;
+    var SIZE = 36, OX = 14, OY = 18;          // taille du logo et décalage par rapport au pointeur
+    var POOL = 40, STEP = 12;                 // traînée : nombre de logos, distance entre deux
+    var logo = document.createElement('span');
+    logo.className = 'cursor-logo';
+    logo.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(logo);
+
     var dots = [], slot = 0, last = null;
-    for (var i = 0; i < POOL; i++) {
-      var d = document.createElement('span');
-      d.className = 'cursor-trail';
-      d.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(d);
-      dots.push({ el: d, anim: null });
+    if (!reduceMotion) {
+      for (var i = 0; i < POOL; i++) {
+        var d = document.createElement('span');
+        d.className = 'cursor-trail';
+        d.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(d);
+        dots.push({ el: d, anim: null });
+      }
     }
-    document.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      var zone = e.target.closest && e.target.closest(CURSOR_ZONES);
-      if (!zone || e.target.closest('a, button')) { last = null; return; }
-      var x = e.clientX, y = e.clientY;
+
+    var tx = 0, ty = 0, x = 0, y = 0, zone = null, running = false, shown = false;
+    function drop(px, py) {
+      if (!dots.length || !zone) { last = null; return; }
       if (last) {
-        var dx = x - last.x, dy = y - last.y;
+        var dx = px - last.x, dy = py - last.y;
         if (dx * dx + dy * dy < STEP * STEP) return;
       }
-      last = { x: x, y: y };
+      last = { x: px, y: py };
       var dot = dots[slot++ % POOL];
       if (dot.anim) dot.anim.cancel();
       dot.el.classList.toggle('cursor-trail--light', zone.classList.contains('contact'));
-      var tx = (x - SIZE / 2) + 'px,' + (y - SIZE / 2) + 'px';
+      var t = px + 'px,' + py + 'px';
       dot.anim = dot.el.animate([
-        { opacity: .55, transform: 'translate(' + tx + ') scale(1)' },
-        { opacity: 0, transform: 'translate(' + tx + ') scale(.3)' }
+        { opacity: .55, transform: 'translate(' + t + ') scale(1)' },
+        { opacity: 0, transform: 'translate(' + t + ') scale(.3)' }
       ], { duration: 1600, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+    }
+    function frame() {
+      var k = reduceMotion ? 1 : 0.22;        // le logo rattrape le pointeur en douceur
+      x += (tx - x) * k; y += (ty - y) * k;
+      logo.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+      drop(x, y);
+      if (Math.abs(tx - x) > .1 || Math.abs(ty - y) > .1) requestAnimationFrame(frame);
+      else running = false;
+    }
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX + OX; ty = e.clientY + OY;
+      if (!shown) { x = tx; y = ty; shown = true; logo.classList.add('is-visible'); }
+      var z = e.target.closest ? e.target.closest(CURSOR_ZONES) : null;
+      zone = z && !e.target.closest('a, button') ? z : null;
+      logo.classList.toggle('cursor-logo--light', !!(z && z.classList.contains('contact')));
+      if (!running) { running = true; requestAnimationFrame(frame); }
     }, { passive: true });
-    document.addEventListener('pointerleave', function () { last = null; });
+    document.documentElement.addEventListener('mouseleave', function () {
+      shown = false; last = null; logo.classList.remove('is-visible');
+    });
   }
 
   /* ---------- Bandeau défilant infini ----------
