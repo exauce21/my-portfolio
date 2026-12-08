@@ -250,6 +250,7 @@ body.menu-open { overflow: hidden; }
 /* 06. Hero ------------------------------------------------------------------ */
 .hero {
   position: relative;
+  background: var(--paper);   /* fond opaque : nécessaire au mode « différence » du nom */
   height: 100vh; height: 100svh;
   min-height: 620px;
   overflow: hidden;
@@ -264,15 +265,6 @@ body.menu-open { overflow: hidden; }
   -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, #000 35%, transparent 100%);
   mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, #000 35%, transparent 100%);
 }
-.hero__frame {
-  position: absolute; z-index: 5; pointer-events: none;
-  inset: calc(var(--header-h) + 12px) var(--gutter) var(--gutter);
-}
-.hero__frame .cross:nth-child(1) { left: -6px; top: -6px; }
-.hero__frame .cross:nth-child(2) { right: -6px; top: -6px; }
-.hero__frame .cross:nth-child(3) { left: -6px; bottom: -6px; }
-.hero__frame .cross:nth-child(4) { right: -6px; bottom: -6px; }
-
 .hero__meta {
   position: absolute; z-index: 5;
   top: calc(var(--header-h) + 28px); left: calc(var(--gutter) + 22px); right: calc(var(--gutter) + 22px);
@@ -281,19 +273,19 @@ body.menu-open { overflow: hidden; }
 .hero__meta > :last-child { justify-self: end; text-align: right; }
 .hero__status { display: inline-flex; align-items: center; gap: 8px; }
 
+/* Nom géant : pleine largeur (ajusté en JS via data-fit), rogné par le bas.
+   Blanc + mode « différence » : sombre sur le fond clair, clair sur le portrait. */
 .hero__name {
-  position: absolute; z-index: 1;
-  left: var(--gutter); right: var(--gutter);
-  top: 27%;
-  display: flex; justify-content: space-between; align-items: baseline;
-  font: 400 clamp(72px, 16.4vw, 340px)/.8 var(--f-serif);
-  letter-spacing: -.025em;
-  white-space: nowrap;
-  pointer-events: none;
-  will-change: transform;
+  position: absolute; z-index: 4; left: 0; right: 0; bottom: 0;
+  line-height: .8; white-space: nowrap;
+  color: #fff; mix-blend-mode: difference;
+  pointer-events: none; will-change: transform;
 }
-.hero__name span { display: block; }
-
+.hero__name span {
+  display: block; width: max-content;
+  margin-bottom: -.2em;                 /* le bas des lettres sort de l'écran */
+  font: 500 18vw/.8 var(--f-sans); letter-spacing: -.045em;
+}
 .trail { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
 .trail__item {
   position: absolute; left: 0; top: 0; margin: 0;
@@ -324,27 +316,25 @@ body.menu-open { overflow: hidden; }
 }
 
 .hero__foot {
-  position: absolute; z-index: 4;
-  left: calc(var(--gutter) + 22px); right: calc(var(--gutter) + 22px); bottom: calc(var(--gutter) + 22px);
+  position: absolute; z-index: 5;
+  left: calc(var(--gutter) + 22px); right: var(--gutter);
+  bottom: var(--name-h, 11vw);          /* juste au-dessus du nom (mesuré en JS) */
+  padding-bottom: 0;
   display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: var(--gap);
   pointer-events: none;
+  color: #fff; mix-blend-mode: difference;   /* lisible sur le fond comme sur le portrait */
 }
-.hero__foot a { pointer-events: auto; }
 .hero__statement {
-  max-width: min(23ch, calc(50vw - min(84svh, 980px) * .508 - var(--gutter) - 48px));
-  font: 400 clamp(20px, 1.85vw, 30px)/1.1 var(--f-serif);
+  max-width: min(30ch, calc(50vw - min(84svh, 980px) * .508 - var(--gutter) - 32px));
+  font: 400 11px/1.45 var(--f-mono); letter-spacing: .03em;   /* même style que les rôles */
+  text-transform: uppercase;
 }
 .hero__statement em { font-style: normal; }
-.hero__facts { justify-self: end; text-align: right; display: grid; gap: 4px; }
-.hero__facts li { display: flex; justify-content: flex-end; gap: 10px; }
-.hero__facts li span:first-child { color: var(--muted); }
-.hero__aside { display: grid; justify-items: end; }
-.hero__scroll {
-  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
-  padding: 6px 10px; border-radius: 999px; background: var(--paper);
+.hero__roles {
+  justify-self: end; text-align: right;
+  font: 400 11px/1.45 var(--f-mono); letter-spacing: .03em;   /* style mono, comme avant */
+  text-transform: uppercase;
 }
-.hero__scroll svg { width: 11px; height: 11px; animation: nudge 2s var(--ease) infinite; }
-@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
 
 /* 07. Sections communes -------------------------------------------------------- */
 .section { padding-top: var(--section-pad); }
@@ -364,9 +354,10 @@ body.menu-open { overflow: hidden; }
 .about__statement {
   grid-column: 1 / -1;
   margin-top: clamp(28px, 4vw, 56px);
-  font: 400 clamp(32px, 4.3vw, 76px)/1.02 var(--f-serif);
+  font: 200 clamp(32px, 4.3vw, 76px)/1.02 var(--f-serif);
   letter-spacing: -.012em;
-  text-wrap: balance;
+  text-align: justify; text-align-last: justify;   /* bloc justifié, dernière ligne comprise */
+  text-transform: uppercase;
 }
 .about__statement em { font-style: normal; }
 .chip {
@@ -1025,7 +1016,6 @@ html.is-preloading .preloader { display: block; }
 
 /* Entrée du hero */
 .js .hero__name span { transform: translate3d(0, 30%, 0); opacity: 0; transition: transform 1.6s var(--ease), opacity 1.2s var(--ease); }
-.js .hero__name span:last-child { transition-delay: .08s; }
 .js .hero__portrait { opacity: 0; transition: opacity 1.4s var(--ease) .25s; }
 .js .hero__meta, .js .hero__foot { opacity: 0; transition: opacity 1s var(--ease) .6s; }
 .js.is-loaded .hero__name span { transform: none; opacity: 1; }
@@ -1052,10 +1042,8 @@ html.is-preloading .preloader { display: block; }
 }
 
 @media (max-width: 900px) {
-  .hero__name { top: 22%; }
   .hero__portrait { height: min(72%, 760px); }
-  .hero__statement, .hero__facts { display: none; }
-  .hero__scroll { margin-top: 0; }
+  .hero__statement { display: none; }
   .service__num { grid-column: 1 / -1; position: static; font-size: clamp(80px, 22vw, 150px); }
   .service__body { grid-column: 1 / -1; grid-row: auto; }
   .service__num { grid-row: auto; }
@@ -1067,6 +1055,7 @@ html.is-preloading .preloader { display: block; }
 }
 
 @media (max-width: 760px) {
+  .about__statement { text-align: left; text-align-last: auto; }   /* trop étroit pour justifier sans trous */
   :root { --header-h: 50px; }
   .nav { grid-template-columns: 1fr auto; }
   .nav__item:not(.nav__brand):not(.nav__toggle) { display: none; }
@@ -1074,18 +1063,9 @@ html.is-preloading .preloader { display: block; }
 
   .hero { cursor: default; min-height: 600px; }
   .hero__meta { left: var(--gutter); right: var(--gutter); }
-  .hero__frame { display: none; }
-  .hero__name {
-    top: calc(var(--header-h) + 104px);
-    flex-direction: column; align-items: flex-start;
-    font-size: clamp(76px, 27vw, 180px); line-height: .8;
-  }
-  .hero__name span:nth-child(2) { align-self: flex-end; }
   .hero__portrait { height: auto; width: 118%; max-width: 640px; }
   .hero__foot { left: var(--gutter); right: var(--gutter); bottom: var(--gutter); grid-template-columns: 1fr; }
-  .hero__statement { display: none; }
-  .hero__facts { display: none; }
-  .hero__scroll { margin: 0; }
+  .hero__roles { justify-self: start; text-align: left; }
 
   .about-panels { grid-template-columns: 1fr; row-gap: 0; }
   .about-panel, .about-panel:nth-child(3) { grid-column: auto; padding: 44px 0 0; margin-top: 44px; border-left: 0; border-top: 1px solid var(--rule-inv); }

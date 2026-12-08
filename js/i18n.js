@@ -70,6 +70,9 @@
     'Développeur': 'Developer',
     'Basé en': 'Based in',
     'Défiler': 'Scroll',
+    'Développeur front-end': 'Front-end developer',
+    '& brand designer': '& brand designer',
+    'Basé en France': 'Based in France',
 
     /* À propos */
     '(01) - À propos': '(01) - About',

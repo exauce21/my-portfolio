@@ -205,6 +205,12 @@
         var cs = getComputedStyle(box);
         var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
         el.style.fontSize = (100 * avail / el.getBoundingClientRect().width) + 'px';
+        /* hero : hauteur visible du nom, pour placer les textes juste au-dessus */
+        var hero = box.closest('.hero');
+        if (hero) {
+          var hr = hero.getBoundingClientRect(), br = box.getBoundingClientRect();
+          hero.style.setProperty('--name-h', Math.max(0, hr.bottom - br.top) + 'px');
+        }
       }
       fit();
       var w = window.innerWidth;
