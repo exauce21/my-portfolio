@@ -283,7 +283,7 @@ body.menu-open { overflow: hidden; }
 }
 .hero__name span {
   display: block; width: max-content;
-  margin-bottom: -.2em;                 /* le bas des lettres sort de l'écran */
+  margin-bottom: -.22em;                /* le bas des lettres sort de l'écran */
   font: 500 18vw/.8 var(--f-sans); letter-spacing: -.045em;
 }
 .trail { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
@@ -341,7 +341,7 @@ body.menu-open { overflow: hidden; }
 .section__head { margin-bottom: clamp(40px, 6vw, 96px); }
 .section__title {
   margin-top: clamp(28px, 4vw, 56px);
-  font: 400 clamp(42px, 9.5vw, 168px)/.86 var(--f-serif);
+  font: 400 clamp(30px, 9.5vw, 148px)/.86 var(--f-serif);
   letter-spacing: -.02em;
 }
 .section__title em { font-style: normal; }
@@ -360,6 +360,7 @@ body.menu-open { overflow: hidden; }
   text-transform: uppercase;
 }
 .about__statement em { font-style: normal; }
+.about__statement strong { font-weight: 400; }   /* mots clés plus appuyés que le reste (200) */
 .chip {
   display: inline-block; vertical-align: middle;
   width: 1.6em; height: .82em; margin: -.1em .12em 0;

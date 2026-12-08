@@ -67,7 +67,6 @@
     'Portrait en noir et blanc d’Exaucé Yanga': 'Black and white portrait of Exaucé Yanga',
     'Je conçois des marques et je développe les': 'I design brands and build the',
     'qui les font vivre.': 'that bring them to life.',
-    'Développeur': 'Developer',
     'Basé en': 'Based in',
     'Défiler': 'Scroll',
     'Développeur front-end': 'Front-end developer',
@@ -76,10 +75,15 @@
 
     /* À propos */
     '(01) - À propos': '(01) - About',
-    'Développeur front-end et brand designer, j’accompagne les marques': 'Front-end developer and brand designer, I take brands',
-    'de l’idée au pixel : identité visuelle, web design et développement': 'from idea to pixel: visual identity, web design and development',
+    /* phrase découpée par les <strong> : un fragment par nœud de texte */
+    'Développeur': 'Front-end developer',
+    'front-end': '',
+    'et': 'and',
+    ', j’accompagne les marques': ', I take brands',
+    'de l’idée au pixel : identité visuelle,': 'from idea to pixel: visual identity,',
+    'et développement': 'and development',
     'une seule': 'one single',
-    ', de bout en bout.': ', end to end.',
+    'de bout en bout.': 'end to end.',
     'Approche': 'Approach',
     'De Dakar à Paris, j’ai appris à faire dialoguer le design et le code.': 'From Dakar to Paris, I learned to make design and code work together.',
     'Je construis des identités cohérentes, puis je les traduis en interfaces rapides, accessibles et pensées pour durer.': 'I build consistent identities, then turn them into fast, accessible interfaces designed to last.',
