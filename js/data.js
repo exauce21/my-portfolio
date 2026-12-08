@@ -43,7 +43,7 @@ window.PORTFOLIO = (function () {
       client: 'Réseau National TÉÉ',
       sector: 'Éducation - Canada',
       tags: ['brand', 'ui', 'dev'],
-      images: 7,
+      images: 8,
       summary: 'Identité, site national et guide interactif pour le réseau qui accompagne les familles nouvellement arrivées au Canada.',
       description: [
         'Identité visuelle du Réseau National des Travailleuses et Travailleurs en Établissement dans les Écoles (RNTÉÉ) : un symbole inspiré de la feuille d’érable et des silhouettes en mouvement, une palette rouge affirmée et un système graphique décliné sur le print, la signalétique et le digital.',
@@ -56,11 +56,7 @@ window.PORTFOLIO = (function () {
         { label: 'teenational.ca', url: 'https://teenational.ca/' },
         { label: 'guide.teenational.ca', url: 'https://guide.teenational.ca/' }
       ],
-      /* Sites réalisés : captures dans assets/img/web/<slug>-<n>.webp */
-      sites: [
-        { slug: 'teenational', label: 'Site national', images: 2 },
-        { slug: 'guide-tee', label: 'Guide interactif', images: 2 }
-      ]
+      hasWeb: true   /* sites réalisés : visuel 08 (maquette), sans captures */
     },
     {
       slug: 'sephis',
