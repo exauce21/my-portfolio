@@ -134,13 +134,17 @@ window.PORTFOLIO = (function () {
       client: 'Anasa Pilates & Wellness',
       sector: 'Pilates & bien-être',
       tags: ['brand', 'ui', 'dev'],
-      images: 10,
+      images: 8,
       summary: 'Une identité minimale et sensorielle pour un studio de Pilates & bien-être.',
       description: [
         'Identité d’un studio de Pilates & bien-être : un monogramme épuré, un logotype aux approches généreuses et une palette terre, sable et kaki.',
-        'Le système vit sur le textile, les accessoires, le packaging et la signalétique du studio, puis sur le site, conçu et développé dans la même écriture.'
+        'Le système vit sur le textile, les accessoires, le packaging et la signalétique du studio.',
+        'Site web : conçu et développé dans la même écriture que l’identité, sur WordPress avec un thème sur mesure en PHP, HTML, CSS et JavaScript. Il présente le studio, ses cours et ses services, et donne accès à la réservation, avec une interface sobre qui reste simple à mettre à jour par l’équipe.'
       ],
-      deliverables: ['Monogramme & logotype', 'Palette & typographie', 'Merchandising & signalétique', 'Web design', 'Développement']
+      deliverables: ['Monogramme & logotype', 'Palette & typographie', 'Merchandising & signalétique', 'Web design', 'Thème WordPress sur mesure', 'Développement front-end'],
+      stack: ['WordPress', 'PHP', 'HTML / CSS / JavaScript'],
+      url: 'https://wellnessbyanasa.com/',
+      hasWeb: true
     },
     {
       slug: 'lift',
@@ -425,9 +429,10 @@ window.PORTFOLIO = (function () {
       summary: 'A minimal, sensory identity for a Pilates & wellness studio.',
       description: [
         'Identity for a Pilates & wellness studio: a refined monogram, a generously spaced logotype and an earth, sand and khaki palette.',
-        'The system lives on textiles, accessories, packaging and studio signage, then on the website, designed and developed in the same language.'
+        'The system lives on textiles, accessories, packaging and studio signage.',
+        'Website: designed and developed in the same language as the identity, on WordPress with a custom theme in PHP, HTML, CSS and JavaScript. It presents the studio, its classes and services, and gives access to booking, with a clean interface that stays easy for the team to update.'
       ],
-      deliverables: ['Monogram & logotype', 'Palette & typography', 'Merchandise & signage', 'Web design', 'Development']
+      deliverables: ['Monogram & logotype', 'Palette & typography', 'Merchandise & signage', 'Web design', 'Custom WordPress theme', 'Front-end development']
     },
     lift: {
       name: 'Lift Security',
