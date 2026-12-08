@@ -211,19 +211,21 @@ window.PORTFOLIO = (function () {
     },
     {
       slug: 'davidbanga',
-      kind: 'web',
+      kind: 'brand',
       name: 'David Banga Studio',
       client: 'David Banga',
       sector: 'Photographie - Dakar',
-      tags: ['ui', 'dev'],
-      images: 2,
+      tags: ['brand', 'ui', 'dev'],
+      images: 6,
       url: 'https://davidbanga.studio/',
       stack: ['HTML', 'CSS', 'JavaScript'],
-      summary: 'Un portfolio sombre et éditorial pour un photographe basé à Dakar.',
+      summary: 'Logo, identité et portfolio en ligne pour un photographe basé à Dakar.',
       description: [
-        'Portfolio du photographe David Banga : une direction artistique sombre et éditoriale qui laisse toute la place aux visages, une galerie filtrable par série (portraits studio, corporate, mode, couples, mariages) et un parcours de réservation de séance.'
+        'Identité visuelle : un monogramme « DB » qui évoque le cadrage d’un viseur photo, décliné en motif, et une palette anthracite et orange qui donne au studio une signature reconnaissable.',
+        'Portfolio du photographe David Banga : une direction artistique éditoriale qui laisse toute la place aux visages, une galerie filtrable par série (portraits studio, corporate, mode, couples, mariages) et un parcours de réservation de séance.'
       ],
-      deliverables: ['Direction artistique web', 'UI design', 'Développement front-end', 'Galerie filtrable']
+      deliverables: ['Logotype & monogramme', 'Palette de couleurs', 'Motif graphique', 'Direction artistique web', 'UI design', 'Développement front-end', 'Galerie filtrable'],
+      hasWeb: true   /* reste dans le filtre « Sites web », sans captures */
     },
     {
       slug: 'acquire',
@@ -471,11 +473,12 @@ window.PORTFOLIO = (function () {
     },
     davidbanga: {
       sector: 'Photography - Dakar',
-      summary: 'A dark, editorial portfolio for a Dakar-based photographer.',
+      summary: 'Logo, identity and online portfolio for a Dakar-based photographer.',
       description: [
-        'Portfolio for photographer David Banga: a dark, editorial art direction that puts faces front and center, a gallery filterable by series (studio portraits, corporate, fashion, couples, weddings) and a session booking flow.'
+        'Visual identity: a “DB” monogram that echoes the framing marks of a camera viewfinder, turned into a pattern, and an anthracite and orange palette that gives the studio a recognizable signature.',
+        'Portfolio for photographer David Banga: an editorial art direction that puts faces front and center, a gallery filterable by series (studio portraits, corporate, fashion, couples, weddings) and a session booking flow.'
       ],
-      deliverables: ['Web art direction', 'UI design', 'Front-end development', 'Filterable gallery']
+      deliverables: ['Logotype & monogram', 'Color palette', 'Graphic pattern', 'Web art direction', 'UI design', 'Front-end development', 'Filterable gallery']
     },
     acquire: {
       sector: 'Media - Training',

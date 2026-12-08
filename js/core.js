@@ -297,7 +297,7 @@
       brand: P.count('brand'),
       ui: P.count('ui'),
       dev: P.count('dev'),
-      web: P.projects.filter(function (p) { return p.kind === 'web' || !!p.sites; }).length
+      web: P.projects.filter(function (p) { return p.kind === 'web' || !!p.sites || !!p.hasWeb; }).length
     };
     EY.$$('[data-count]').forEach(function (el) {
       var v = map[el.getAttribute('data-count')];
