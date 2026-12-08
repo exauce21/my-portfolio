@@ -187,6 +187,54 @@
     });
   }
 
+  /* Services en cartes superposées : réglage du « top » collant (cartes plus
+     hautes que l'écran) et estompage des cartes recouvertes. */
+  function initServiceStack() {
+    var cards = EY.$$('.services .service');
+    if (cards.length < 2) return;
+    var mq = window.matchMedia('(min-width: 761px)');
+    var tops = [];
+    function measure() {
+      cards.forEach(function (c) { c.style.top = ''; c.style.removeProperty('--fade'); });
+      if (!mq.matches) return;
+      var vh = window.innerHeight;
+      tops = cards.map(function (c) {
+        var t = parseFloat(getComputedStyle(c).top) || 0;
+        /* carte trop haute : elle défile jusqu'à montrer son bas avant de se coller */
+        var fit = Math.min(t, vh - c.offsetHeight);
+        if (fit < t) c.style.top = fit + 'px';
+        return fit;
+      });
+      update();
+    }
+    function cover(i) {   // 0 → 1 : la carte i+1 recouvre la carte i
+      var next = cards[i + 1];
+      if (!next) return 0;
+      var cur = cards[i].getBoundingClientRect(), nr = next.getBoundingClientRect();
+      var span = Math.max(1, cur.top + cur.height - tops[i + 1]);
+      return Math.min(1, Math.max(0, 1 - (nr.top - tops[i + 1]) / span));
+    }
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (!mq.matches) return;
+      var p = cards.map(function (_, i) { return cover(i); });
+      cards.forEach(function (c, i) {
+        var f = 1 - .5 * p[i] - .38 * (p[i + 1] || 0);
+        c.style.setProperty('--fade', Math.max(.12, f).toFixed(3));
+      });
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    var w = window.innerWidth, h = window.innerHeight, t = null;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === w && Math.abs(window.innerHeight - h) < 120) return;
+      w = window.innerWidth; h = window.innerHeight;
+      clearTimeout(t); t = setTimeout(measure, 150);
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    measure();
+  }
+
   function initMarquee() {
     EY.$$('.marquee__track').forEach(function (track) {
       var groups = EY.$$('.marquee__group', track);
@@ -357,6 +405,7 @@
     initCursorTrail();
     initMarquee();
     initFitText();
+    initServiceStack();
     initCopy();
     initCounts();
     initRecos();

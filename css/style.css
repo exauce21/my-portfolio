@@ -530,6 +530,26 @@ body.menu-open { overflow: hidden; }
   border-bottom: 1px solid var(--rule);
   row-gap: 56px;
 }
+/* Cartes superposées au défilement : chaque service reste collé sous le
+   précédent, qui s'estompe (opacité pilotée par js/core.js -> --fade). */
+@media (min-width: 761px) {
+  .services { --stack: clamp(96px, 8.5vw, 136px); }
+  .services::after { content: ""; display: block; height: 45vh; }   /* la pile complète reste affichée un moment */
+  .service {
+    position: sticky; top: calc(var(--header-h) + var(--i, 0) * var(--stack));
+    /* chaque carte va jusqu'au bas de l'écran : la pile finale reste en place puis part d'un bloc */
+    min-height: calc(100vh - var(--header-h) - var(--i, 0) * var(--stack));
+    margin: 0 calc(var(--gutter) * -1);
+    padding: clamp(20px, 2vw, 28px) var(--gutter) clamp(56px, 6vw, 96px);
+    border-bottom: 0; border-top: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .service:nth-of-type(1) { --i: 0; }
+  .service:nth-of-type(2) { --i: 1; }
+  .service:nth-of-type(3) { --i: 2; }
+  .service__num, .service__body, .service__about { opacity: var(--fade, 1); transition: opacity .25s linear; }
+  .services .service__num { position: static; }
+}
 .service__num {
   grid-column: 1 / span 6;
   align-self: start;
@@ -560,7 +580,10 @@ body.menu-open { overflow: hidden; }
 .service__list li:last-child { border-bottom: 1px solid var(--rule); }
 .service__list li > span:last-child { text-align: right; color: var(--ink-2); }
 .service__cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
-.service__about { margin-top: clamp(48px, 5vw, 80px); }
+/* Texte « À propos » : colonne de gauche, sous le numéro */
+.service__about { grid-column: 1 / span 5; grid-row: 2; align-self: end; margin-top: clamp(24px, 3vw, 48px); }
+.service__num { grid-row: 1; }
+.service__body { grid-row: 1 / span 2; }
 .service__about p:not(.mono) {
   margin-top: 14px; max-width: 34ch;
   font: 400 clamp(22px, 2vw, 32px)/1.12 var(--f-serif);
@@ -1018,7 +1041,9 @@ html.is-preloading .preloader { display: block; }
   .hero__statement, .hero__facts { display: none; }
   .hero__scroll { margin-top: 0; }
   .service__num { grid-column: 1 / -1; position: static; font-size: clamp(80px, 22vw, 150px); }
-  .service__body { grid-column: 1 / -1; }
+  .service__body { grid-column: 1 / -1; grid-row: auto; }
+  .service__num { grid-row: auto; }
+  .service__about { grid-column: 1 / -1; grid-row: auto; order: 3; align-self: start; }
   .services__cols { display: none; }
   .works__head, .work__link { grid-template-columns: 56px minmax(0, 1fr) auto 20px; }
   .work__sector, .works__head > :nth-child(3) { display: none; }
