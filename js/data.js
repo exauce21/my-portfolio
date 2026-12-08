@@ -234,7 +234,8 @@ window.PORTFOLIO = (function () {
       client: 'Pin Africa',
       sector: 'Médias - Formation',
       tags: ['ui', 'dev'],
-      images: 2,
+      images: 1,
+      size: [1800, 1412],   /* maquette (et non capture) : proportions propres */
       url: 'https://acquire.pin-africa.com/',
       stack: ['HTML', 'CSS', 'JavaScript'],
       summary: 'L’initiative de formation au journalisme de Pin Africa, racontée en un site.',
@@ -251,7 +252,8 @@ window.PORTFOLIO = (function () {
       client: 'Pin Africa',
       sector: 'Média digital',
       tags: ['ui', 'dev'],
-      images: 2,
+      images: 1,
+      size: [1800, 1364],   /* maquette (et non capture) : proportions propres */
       url: 'https://pin-africa.com/',
       stack: ['HTML', 'CSS', 'JavaScript'],
       summary: '« Stories that shape Africa » : l’archive vivante d’un média digital africain.',
@@ -580,7 +582,7 @@ window.PORTFOLIO = (function () {
   }
 
   /* Sélection affichée sur la page d'accueil */
-  var featured = ['tee', 'sephis', 'samir', 'davidbanga', 'anasa', 'acquire', 'lift', 'kult', 'ci360'];
+  var featured = ['tee', 'sephis', 'samir', 'davidbanga', 'anasa', 'acquire', 'lift', 'skda', 'oxavents'];
 
   /* ---------- Helpers ---------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -609,7 +611,7 @@ window.PORTFOLIO = (function () {
         p.gallery.push({
           lg: 'assets/img/web/' + p.slug + '-' + k + '.webp',
           sm: 'assets/img/web/' + p.slug + '-' + k + '-sm.webp',
-          w: 1440, h: 900
+          w: (p.size || [1440, 900])[0], h: (p.size || [1440, 900])[1]
         });
       } else {
         p.gallery.push({
