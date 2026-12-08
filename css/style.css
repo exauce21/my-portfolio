@@ -257,12 +257,14 @@ body.menu-open { overflow: hidden; }
 }
 .hero__dots {
   position: absolute; inset: 0; z-index: -1;
-  background-image: radial-gradient(circle at center, rgba(15, 15, 15, .26) 1px, transparent 1.6px);
-  background-size: 26px 26px;
+  /* Lettres en fond (motif SVG de 6×6 lettres, une tous les 64 px, répété) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='384' height='384'%3E%3Cg fill='rgba(15,15,15,.22)' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='9' text-anchor='middle' dominant-baseline='central'%3E%3Ctext x='32' y='32'%3EK%3C/text%3E%3Ctext x='96' y='32'%3EE%3C/text%3E%3Ctext x='160' y='32'%3EM%3C/text%3E%3Ctext x='224' y='32'%3EU%3C/text%3E%3Ctext x='288' y='32'%3EB%3C/text%3E%3Ctext x='352' y='32'%3EC%3C/text%3E%3Ctext x='32' y='96'%3ER%3C/text%3E%3Ctext x='96' y='96'%3ED%3C/text%3E%3Ctext x='160' y='96'%3EL%3C/text%3E%3Ctext x='224' y='96'%3ES%3C/text%3E%3Ctext x='288' y='96'%3EB%3C/text%3E%3Ctext x='352' y='96'%3EQ%3C/text%3E%3Ctext x='32' y='160'%3EG%3C/text%3E%3Ctext x='96' y='160'%3EB%3C/text%3E%3Ctext x='160' y='160'%3EC%3C/text%3E%3Ctext x='224' y='160'%3EN%3C/text%3E%3Ctext x='288' y='160'%3EN%3C/text%3E%3Ctext x='352' y='160'%3EC%3C/text%3E%3Ctext x='32' y='224'%3EH%3C/text%3E%3Ctext x='96' y='224'%3EC%3C/text%3E%3Ctext x='160' y='224'%3ER%3C/text%3E%3Ctext x='224' y='224'%3EN%3C/text%3E%3Ctext x='288' y='224'%3EB%3C/text%3E%3Ctext x='352' y='224'%3ES%3C/text%3E%3Ctext x='32' y='288'%3ED%3C/text%3E%3Ctext x='96' y='288'%3EH%3C/text%3E%3Ctext x='160' y='288'%3EU%3C/text%3E%3Ctext x='224' y='288'%3EU%3C/text%3E%3Ctext x='288' y='288'%3ES%3C/text%3E%3Ctext x='352' y='288'%3EB%3C/text%3E%3Ctext x='32' y='352'%3ES%3C/text%3E%3Ctext x='96' y='352'%3ES%3C/text%3E%3Ctext x='160' y='352'%3EM%3C/text%3E%3Ctext x='224' y='352'%3EB%3C/text%3E%3Ctext x='288' y='352'%3EH%3C/text%3E%3Ctext x='352' y='352'%3EB%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-size: 384px 384px;
   background-position: center center;
   -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, #000 35%, transparent 100%);
   mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, #000 35%, transparent 100%);
 }
+.hero__dots.is-live { background-image: none; }   /* grille dessinée en canvas (js/wordsearch.js) */
 .hero__frame {
   position: absolute; z-index: 5; pointer-events: none;
   inset: calc(var(--header-h) + 12px) var(--gutter) var(--gutter);
@@ -942,8 +944,9 @@ html.is-preloading { overflow: hidden; }
 html.is-preloading .preloader { display: block; }
 .preloader__dots {
   position: absolute; inset: 0;
-  background-image: radial-gradient(circle at center, rgba(15, 15, 15, .26) 1px, transparent 1.6px);
-  background-size: 26px 26px;
+  /* Lettres en fond (motif SVG de 6×6 lettres, une tous les 64 px, répété) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='384' height='384'%3E%3Cg fill='rgba(15,15,15,.22)' font-family='ui-monospace,SFMono-Regular,Menlo,monospace' font-size='9' text-anchor='middle' dominant-baseline='central'%3E%3Ctext x='32' y='32'%3EK%3C/text%3E%3Ctext x='96' y='32'%3EE%3C/text%3E%3Ctext x='160' y='32'%3EM%3C/text%3E%3Ctext x='224' y='32'%3EU%3C/text%3E%3Ctext x='288' y='32'%3EB%3C/text%3E%3Ctext x='352' y='32'%3EC%3C/text%3E%3Ctext x='32' y='96'%3ER%3C/text%3E%3Ctext x='96' y='96'%3ED%3C/text%3E%3Ctext x='160' y='96'%3EL%3C/text%3E%3Ctext x='224' y='96'%3ES%3C/text%3E%3Ctext x='288' y='96'%3EB%3C/text%3E%3Ctext x='352' y='96'%3EQ%3C/text%3E%3Ctext x='32' y='160'%3EG%3C/text%3E%3Ctext x='96' y='160'%3EB%3C/text%3E%3Ctext x='160' y='160'%3EC%3C/text%3E%3Ctext x='224' y='160'%3EN%3C/text%3E%3Ctext x='288' y='160'%3EN%3C/text%3E%3Ctext x='352' y='160'%3EC%3C/text%3E%3Ctext x='32' y='224'%3EH%3C/text%3E%3Ctext x='96' y='224'%3EC%3C/text%3E%3Ctext x='160' y='224'%3ER%3C/text%3E%3Ctext x='224' y='224'%3EN%3C/text%3E%3Ctext x='288' y='224'%3EB%3C/text%3E%3Ctext x='352' y='224'%3ES%3C/text%3E%3Ctext x='32' y='288'%3ED%3C/text%3E%3Ctext x='96' y='288'%3EH%3C/text%3E%3Ctext x='160' y='288'%3EU%3C/text%3E%3Ctext x='224' y='288'%3EU%3C/text%3E%3Ctext x='288' y='288'%3ES%3C/text%3E%3Ctext x='352' y='288'%3EB%3C/text%3E%3Ctext x='32' y='352'%3ES%3C/text%3E%3Ctext x='96' y='352'%3ES%3C/text%3E%3Ctext x='160' y='352'%3EM%3C/text%3E%3Ctext x='224' y='352'%3EB%3C/text%3E%3Ctext x='288' y='352'%3EH%3C/text%3E%3Ctext x='352' y='352'%3EB%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-size: 384px 384px;
   background-position: center center;
   -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, #000 35%, transparent 100%);
   mask-image: radial-gradient(ellipse 75% 70% at 50% 55%, #000 35%, transparent 100%);
