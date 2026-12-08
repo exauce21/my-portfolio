@@ -129,42 +129,68 @@
     });
   }
 
-  /* ---------- Curseur logo : traînée ----------
-     Dans les zones au curseur « ey » (en-têtes, contact), de petits logos
-     se déposent derrière la souris puis s'effacent. */
+  /* ---------- Logo qui suit le pointeur ----------
+     Le pointeur normal reste visible ; le logo « ey » le suit, décalé en bas à
+     droite. Dans les zones mises en avant (en-têtes, contact), le logo laisse
+     en plus une traînée de petits logos qui s'effacent. */
   var CURSOR_ZONES = '.hero, .page-hero, .case-hero, .e404, .contact';
   function initCursorTrail() {
-    if (!canHover || reduceMotion || !Element.prototype.animate) return;
-    if (!document.querySelector(CURSOR_ZONES)) return;
-    var POOL = 48, STEP = 12, SIZE = 64; // SIZE = taille du curseur (64px)
+    if (!canHover || !Element.prototype.animate) return;
+    var SIZE = 36, OX = 14, OY = 18;          // taille du logo et décalage par rapport au pointeur
+    var POOL = 40, STEP = 12;                 // traînée : nombre de logos, distance entre deux
+    var logo = document.createElement('span');
+    logo.className = 'cursor-logo';
+    logo.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(logo);
+
     var dots = [], slot = 0, last = null;
-    for (var i = 0; i < POOL; i++) {
-      var d = document.createElement('span');
-      d.className = 'cursor-trail';
-      d.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(d);
-      dots.push({ el: d, anim: null });
+    if (!reduceMotion) {
+      for (var i = 0; i < POOL; i++) {
+        var d = document.createElement('span');
+        d.className = 'cursor-trail';
+        d.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(d);
+        dots.push({ el: d, anim: null });
+      }
     }
-    document.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      var zone = e.target.closest && e.target.closest(CURSOR_ZONES);
-      if (!zone || e.target.closest('a, button')) { last = null; return; }
-      var x = e.clientX, y = e.clientY;
+
+    var tx = 0, ty = 0, x = 0, y = 0, zone = null, running = false, shown = false;
+    function drop(px, py) {
+      if (!dots.length || !zone) { last = null; return; }
       if (last) {
-        var dx = x - last.x, dy = y - last.y;
+        var dx = px - last.x, dy = py - last.y;
         if (dx * dx + dy * dy < STEP * STEP) return;
       }
-      last = { x: x, y: y };
+      last = { x: px, y: py };
       var dot = dots[slot++ % POOL];
       if (dot.anim) dot.anim.cancel();
       dot.el.classList.toggle('cursor-trail--light', zone.classList.contains('contact'));
-      var tx = (x - SIZE / 2) + 'px,' + (y - SIZE / 2) + 'px';
+      var t = px + 'px,' + py + 'px';
       dot.anim = dot.el.animate([
-        { opacity: .55, transform: 'translate(' + tx + ') scale(1)' },
-        { opacity: 0, transform: 'translate(' + tx + ') scale(.3)' }
+        { opacity: .55, transform: 'translate(' + t + ') scale(1)' },
+        { opacity: 0, transform: 'translate(' + t + ') scale(.3)' }
       ], { duration: 1600, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' });
+    }
+    function frame() {
+      var k = reduceMotion ? 1 : 0.22;        // le logo rattrape le pointeur en douceur
+      x += (tx - x) * k; y += (ty - y) * k;
+      logo.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+      drop(x, y);
+      if (Math.abs(tx - x) > .1 || Math.abs(ty - y) > .1) requestAnimationFrame(frame);
+      else running = false;
+    }
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX + OX; ty = e.clientY + OY;
+      if (!shown) { x = tx; y = ty; shown = true; logo.classList.add('is-visible'); }
+      var z = e.target.closest ? e.target.closest(CURSOR_ZONES) : null;
+      zone = z && !e.target.closest('a, button') ? z : null;
+      logo.classList.toggle('cursor-logo--light', !!(z && z.classList.contains('contact')));
+      if (!running) { running = true; requestAnimationFrame(frame); }
     }, { passive: true });
-    document.addEventListener('pointerleave', function () { last = null; });
+    document.documentElement.addEventListener('mouseleave', function () {
+      shown = false; last = null; logo.classList.remove('is-visible');
+    });
   }
 
   /* ---------- Bandeau défilant infini ----------
@@ -179,12 +205,66 @@
         var cs = getComputedStyle(box);
         var avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
         el.style.fontSize = (100 * avail / el.getBoundingClientRect().width) + 'px';
+        /* hero : hauteur visible du nom, pour placer les textes juste au-dessus */
+        var hero = box.closest('.hero');
+        if (hero) {
+          var hr = hero.getBoundingClientRect(), br = box.getBoundingClientRect();
+          hero.style.setProperty('--name-h', Math.max(0, hr.bottom - br.top) + 'px');
+        }
       }
       fit();
       var w = window.innerWidth;
       window.addEventListener('resize', function () { if (window.innerWidth !== w) { w = window.innerWidth; fit(); } });
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     });
+  }
+
+  /* Services en cartes superposées : réglage du « top » collant (cartes plus
+     hautes que l'écran) et estompage des cartes recouvertes. */
+  function initServiceStack() {
+    var cards = EY.$$('.services .service');
+    if (cards.length < 2) return;
+    var mq = window.matchMedia('(min-width: 761px)');
+    var tops = [];
+    function measure() {
+      cards.forEach(function (c) { c.style.top = ''; c.style.removeProperty('--fade'); });
+      if (!mq.matches) return;
+      var vh = window.innerHeight;
+      tops = cards.map(function (c) {
+        var t = parseFloat(getComputedStyle(c).top) || 0;
+        /* carte trop haute : elle défile jusqu'à montrer son bas avant de se coller */
+        var fit = Math.min(t, vh - c.offsetHeight);
+        if (fit < t) c.style.top = fit + 'px';
+        return fit;
+      });
+      update();
+    }
+    function cover(i) {   // 0 → 1 : la carte i+1 recouvre la carte i
+      var next = cards[i + 1];
+      if (!next) return 0;
+      var cur = cards[i].getBoundingClientRect(), nr = next.getBoundingClientRect();
+      var span = Math.max(1, cur.top + cur.height - tops[i + 1]);
+      return Math.min(1, Math.max(0, 1 - (nr.top - tops[i + 1]) / span));
+    }
+    var ticking = false;
+    function update() {
+      ticking = false;
+      if (!mq.matches) return;
+      var p = cards.map(function (_, i) { return cover(i); });
+      cards.forEach(function (c, i) {
+        var f = 1 - .5 * p[i] - .38 * (p[i + 1] || 0);
+        c.style.setProperty('--fade', Math.max(.12, f).toFixed(3));
+      });
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    var w = window.innerWidth, h = window.innerHeight, t = null;
+    window.addEventListener('resize', function () {
+      if (window.innerWidth === w && Math.abs(window.innerHeight - h) < 120) return;
+      w = window.innerWidth; h = window.innerHeight;
+      clearTimeout(t); t = setTimeout(measure, 150);
+    });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    measure();
   }
 
   function initMarquee() {
@@ -201,7 +281,7 @@
         var twin = track.querySelector('.marquee__group + .marquee__group');
         if (twin) twin.remove();
         track.appendChild(group.cloneNode(true));
-        track.style.animationDuration = Math.max(12, group.scrollWidth / 70) + 's'; // ~70 px/s
+        track.style.animationDuration = Math.max(30, group.scrollWidth / 25) + 's'; // ~25 px/s
       }
       build();
       var w = window.innerWidth, t = null;
@@ -297,7 +377,7 @@
       brand: P.count('brand'),
       ui: P.count('ui'),
       dev: P.count('dev'),
-      web: P.projects.filter(function (p) { return p.kind === 'web' || !!p.sites; }).length
+      web: P.projects.filter(function (p) { return p.kind === 'web' || !!p.sites || !!p.hasWeb; }).length
     };
     EY.$$('[data-count]').forEach(function (el) {
       var v = map[el.getAttribute('data-count')];
@@ -357,6 +437,7 @@
     initCursorTrail();
     initMarquee();
     initFitText();
+    initServiceStack();
     initCopy();
     initCounts();
     initRecos();

@@ -105,7 +105,7 @@
       '</div>' +
       (galleryHTML ? '<div class="gallery' + (isWeb ? ' gallery--web' : '') + (cols === 2 ? ' gallery--2' : '') + '">' + galleryHTML + '</div>' : '') +
       (sitesHTML ? '<div class="gallery gallery--web">' + sitesHTML + '</div>' : '') +
-      (isWeb ? '<p style="margin-top:24px"><a class="btn" href="' + p.url + '" target="_blank" rel="noopener">Visiter le site ' + EY.icon.out + '</a></p>' : '') +
+      (p.url ? '<p style="margin-top:24px"><a class="btn" href="' + p.url + '" target="_blank" rel="noopener">Visiter le site ' + EY.icon.out + '</a></p>' : '') +
     '</section>' +
     relatedHTML +
     '<section class="container">' +

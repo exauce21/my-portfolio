@@ -43,7 +43,7 @@ window.PORTFOLIO = (function () {
       client: 'Réseau National TÉÉ',
       sector: 'Éducation - Canada',
       tags: ['brand', 'ui', 'dev'],
-      images: 7,
+      images: 8,
       summary: 'Identité, site national et guide interactif pour le réseau qui accompagne les familles nouvellement arrivées au Canada.',
       description: [
         'Identité visuelle du Réseau National des Travailleuses et Travailleurs en Établissement dans les Écoles (RNTÉÉ) : un symbole inspiré de la feuille d’érable et des silhouettes en mouvement, une palette rouge affirmée et un système graphique décliné sur le print, la signalétique et le digital.',
@@ -56,11 +56,7 @@ window.PORTFOLIO = (function () {
         { label: 'teenational.ca', url: 'https://teenational.ca/' },
         { label: 'guide.teenational.ca', url: 'https://guide.teenational.ca/' }
       ],
-      /* Sites réalisés : captures dans assets/img/web/<slug>-<n>.webp */
-      sites: [
-        { slug: 'teenational', label: 'Site national', images: 2 },
-        { slug: 'guide-tee', label: 'Guide interactif', images: 2 }
-      ]
+      hasWeb: true   /* sites réalisés : visuel 08 (maquette), sans captures */
     },
     {
       slug: 'sephis',
@@ -138,13 +134,17 @@ window.PORTFOLIO = (function () {
       client: 'Anasa Pilates & Wellness',
       sector: 'Pilates & bien-être',
       tags: ['brand', 'ui', 'dev'],
-      images: 10,
+      images: 8,
       summary: 'Une identité minimale et sensorielle pour un studio de Pilates & bien-être.',
       description: [
         'Identité d’un studio de Pilates & bien-être : un monogramme épuré, un logotype aux approches généreuses et une palette terre, sable et kaki.',
-        'Le système vit sur le textile, les accessoires, le packaging et la signalétique du studio, puis sur le site, conçu et développé dans la même écriture.'
+        'Le système vit sur le textile, les accessoires, le packaging et la signalétique du studio.',
+        'Site web : conçu et développé dans la même écriture que l’identité, sur WordPress avec un thème sur mesure en PHP, HTML, CSS et JavaScript. Il présente le studio, ses cours et ses services, et donne accès à la réservation, avec une interface sobre qui reste simple à mettre à jour par l’équipe.'
       ],
-      deliverables: ['Monogramme & logotype', 'Palette & typographie', 'Merchandising & signalétique', 'Web design', 'Développement']
+      deliverables: ['Monogramme & logotype', 'Palette & typographie', 'Merchandising & signalétique', 'Web design', 'Thème WordPress sur mesure', 'Développement front-end'],
+      stack: ['WordPress', 'PHP', 'HTML / CSS / JavaScript'],
+      url: 'https://wellnessbyanasa.com/',
+      hasWeb: true
     },
     {
       slug: 'lift',
@@ -211,19 +211,21 @@ window.PORTFOLIO = (function () {
     },
     {
       slug: 'davidbanga',
-      kind: 'web',
+      kind: 'brand',
       name: 'David Banga Studio',
       client: 'David Banga',
       sector: 'Photographie - Dakar',
-      tags: ['ui', 'dev'],
-      images: 2,
+      tags: ['brand', 'ui', 'dev'],
+      images: 6,
       url: 'https://davidbanga.studio/',
       stack: ['HTML', 'CSS', 'JavaScript'],
-      summary: 'Un portfolio sombre et éditorial pour un photographe basé à Dakar.',
+      summary: 'Logo, identité et portfolio en ligne pour un photographe basé à Dakar.',
       description: [
-        'Portfolio du photographe David Banga : une direction artistique sombre et éditoriale qui laisse toute la place aux visages, une galerie filtrable par série (portraits studio, corporate, mode, couples, mariages) et un parcours de réservation de séance.'
+        'Identité visuelle : un monogramme « DB » qui évoque le cadrage d’un viseur photo, décliné en motif, et une palette anthracite et orange qui donne au studio une signature reconnaissable.',
+        'Portfolio du photographe David Banga : une direction artistique éditoriale qui laisse toute la place aux visages, une galerie filtrable par série (portraits studio, corporate, mode, couples, mariages) et un parcours de réservation de séance.'
       ],
-      deliverables: ['Direction artistique web', 'UI design', 'Développement front-end', 'Galerie filtrable']
+      deliverables: ['Logotype & monogramme', 'Palette de couleurs', 'Motif graphique', 'Direction artistique web', 'UI design', 'Développement front-end', 'Galerie filtrable'],
+      hasWeb: true   /* reste dans le filtre « Sites web », sans captures */
     },
     {
       slug: 'acquire',
@@ -232,7 +234,8 @@ window.PORTFOLIO = (function () {
       client: 'Pin Africa',
       sector: 'Médias - Formation',
       tags: ['ui', 'dev'],
-      images: 2,
+      images: 1,
+      size: [1800, 1412],   /* maquette (et non capture) : proportions propres */
       url: 'https://acquire.pin-africa.com/',
       stack: ['HTML', 'CSS', 'JavaScript'],
       summary: 'L’initiative de formation au journalisme de Pin Africa, racontée en un site.',
@@ -249,7 +252,8 @@ window.PORTFOLIO = (function () {
       client: 'Pin Africa',
       sector: 'Média digital',
       tags: ['ui', 'dev'],
-      images: 2,
+      images: 1,
+      size: [1800, 1364],   /* maquette (et non capture) : proportions propres */
       url: 'https://pin-africa.com/',
       stack: ['HTML', 'CSS', 'JavaScript'],
       summary: '« Stories that shape Africa » : l’archive vivante d’un média digital africain.',
@@ -427,9 +431,10 @@ window.PORTFOLIO = (function () {
       summary: 'A minimal, sensory identity for a Pilates & wellness studio.',
       description: [
         'Identity for a Pilates & wellness studio: a refined monogram, a generously spaced logotype and an earth, sand and khaki palette.',
-        'The system lives on textiles, accessories, packaging and studio signage, then on the website, designed and developed in the same language.'
+        'The system lives on textiles, accessories, packaging and studio signage.',
+        'Website: designed and developed in the same language as the identity, on WordPress with a custom theme in PHP, HTML, CSS and JavaScript. It presents the studio, its classes and services, and gives access to booking, with a clean interface that stays easy for the team to update.'
       ],
-      deliverables: ['Monogram & logotype', 'Palette & typography', 'Merchandise & signage', 'Web design', 'Development']
+      deliverables: ['Monogram & logotype', 'Palette & typography', 'Merchandise & signage', 'Web design', 'Custom WordPress theme', 'Front-end development']
     },
     lift: {
       name: 'Lift Security',
@@ -471,11 +476,12 @@ window.PORTFOLIO = (function () {
     },
     davidbanga: {
       sector: 'Photography - Dakar',
-      summary: 'A dark, editorial portfolio for a Dakar-based photographer.',
+      summary: 'Logo, identity and online portfolio for a Dakar-based photographer.',
       description: [
-        'Portfolio for photographer David Banga: a dark, editorial art direction that puts faces front and center, a gallery filterable by series (studio portraits, corporate, fashion, couples, weddings) and a session booking flow.'
+        'Visual identity: a “DB” monogram that echoes the framing marks of a camera viewfinder, turned into a pattern, and an anthracite and orange palette that gives the studio a recognizable signature.',
+        'Portfolio for photographer David Banga: an editorial art direction that puts faces front and center, a gallery filterable by series (studio portraits, corporate, fashion, couples, weddings) and a session booking flow.'
       ],
-      deliverables: ['Web art direction', 'UI design', 'Front-end development', 'Filterable gallery']
+      deliverables: ['Logotype & monogram', 'Color palette', 'Graphic pattern', 'Web art direction', 'UI design', 'Front-end development', 'Filterable gallery']
     },
     acquire: {
       sector: 'Media - Training',
@@ -576,7 +582,7 @@ window.PORTFOLIO = (function () {
   }
 
   /* Sélection affichée sur la page d'accueil */
-  var featured = ['tee', 'sephis', 'samir', 'davidbanga', 'anasa', 'acquire', 'lift', 'kult', 'ci360'];
+  var featured = ['tee', 'sephis', 'samir', 'davidbanga', 'anasa', 'acquire', 'lift', 'skda', 'oxavents'];
 
   /* ---------- Helpers ---------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -605,7 +611,7 @@ window.PORTFOLIO = (function () {
         p.gallery.push({
           lg: 'assets/img/web/' + p.slug + '-' + k + '.webp',
           sm: 'assets/img/web/' + p.slug + '-' + k + '-sm.webp',
-          w: 1440, h: 900
+          w: (p.size || [1440, 900])[0], h: (p.size || [1440, 900])[1]
         });
       } else {
         p.gallery.push({

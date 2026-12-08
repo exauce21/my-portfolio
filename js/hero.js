@@ -73,8 +73,9 @@
     var mid = 'translate3d(' + tx + 'px,' + ty + 'px,0) rotate(' + r + 'deg) scale(1)';
     var to = 'translate3d(' + tx + 'px,' + (ty - 24) + 'px,0) rotate(' + (r * .6) + 'deg) scale(.9)';
     var hold = opts.hold || 900;
-    var a1 = n.el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: mid }], { duration: 620, easing: 'cubic-bezier(.19,1,.22,1)', fill: 'forwards' });
-    var a2 = n.el.animate([{ opacity: 1, transform: mid }, { opacity: 0, transform: to }], { duration: 700, delay: hold, easing: 'cubic-bezier(.55,0,.1,1)', fill: 'forwards' });
+    /* apparition floue -> nette, puis disparition qui se floute à nouveau */
+    var a1 = n.el.animate([{ opacity: 0, transform: from, filter: 'blur(18px)' }, { opacity: 1, transform: mid, filter: 'blur(0px)' }], { duration: 760, easing: 'cubic-bezier(.19,1,.22,1)', fill: 'forwards' });
+    var a2 = n.el.animate([{ opacity: 1, transform: mid, filter: 'blur(0px)' }, { opacity: 0, transform: to, filter: 'blur(10px)' }], { duration: 700, delay: hold, easing: 'cubic-bezier(.55,0,.1,1)', fill: 'forwards' });
     n.anims.push(a1, a2);
   }
 
