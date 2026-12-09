@@ -487,21 +487,47 @@ html.i18n-wait body {
   clip-path: inset(0 0 0 0);
   visibility: visible;
 }
+/* Liens : grande sans serif, séparés par des filets, flèche à droite ;
+   ils apparaissent en cascade à l'ouverture */
+.menu__links { display: flex; flex-direction: column; border-top: 1px solid var(--rule-inv); }
 .menu__links a {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  font: 400 clamp(52px, 15vw, 96px)/0.95 var(--f-serif);
-  padding: 4px 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: clamp(12px, 2.4vh, 20px) 0;
+  border-bottom: 1px solid var(--rule-inv);
+  font: 400 clamp(36px, 10.5vw, 72px)/1 var(--f-sans); letter-spacing: -.04em;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .5s var(--ease), transform .7s var(--ease);
 }
-.menu__links a span {
-  font: 400 11px/1 var(--f-mono);
-  color: var(--muted);
-}
+.menu__links a svg { flex: none; width: clamp(20px, 5vw, 30px); height: auto; opacity: .5; transition: transform .4s var(--ease), opacity .3s; }
+.menu__links a:hover svg, .menu__links a:focus-visible svg { opacity: 1; transform: translateX(4px); }
+.menu.is-open .menu__links a { opacity: 1; transform: none; }
+.menu.is-open .menu__links a:nth-child(1) { transition-delay: .25s; }
+.menu.is-open .menu__links a:nth-child(2) { transition-delay: .31s; }
+.menu.is-open .menu__links a:nth-child(3) { transition-delay: .37s; }
+.menu.is-open .menu__links a:nth-child(4) { transition-delay: .43s; }
+.menu.is-open .menu__links a:nth-child(5) { transition-delay: .49s; }
+
 .menu__foot {
-  display: grid;
-  gap: 6px;
+  display: grid; gap: 22px;
+  opacity: 0; transition: opacity .6s var(--ease);
 }
+.menu.is-open .menu__foot { opacity: 1; transition-delay: .55s; }
+/* Réseaux : libellé au-dessus, liens simples sans contour */
+.menu__social { display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.menu__label { flex-basis: 100%; color: rgba(238, 237, 233, .5); }
+.menu__social a {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 17px; line-height: 1.2;
+  transition: opacity .3s var(--ease);
+}
+.menu__social a svg { width: 11px; height: 11px; opacity: .6; }
+.menu__social a:hover, .menu__social a:focus-visible { opacity: .6; }
+.menu__bottom {
+  display: flex; justify-content: space-between; align-items: end; gap: 16px;
+  padding-top: 16px; border-top: 1px solid var(--rule-inv);
+}
+.menu__contact { display: grid; gap: 6px; }
+.menu__contact a { color: rgba(238, 237, 233, .75); }
 body.menu-open {
   overflow: hidden;
 }
