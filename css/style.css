@@ -165,8 +165,17 @@ h4 {
   line-height: 1.45;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  font-weight: 400;
+  font-weight: 300;
 }
+
+.mono-2 {
+  font-family: var(--f-sans);
+  font-size: 20px;
+  line-height: 1.45;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
 .muted {
   color: var(--muted);
 }
