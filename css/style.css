@@ -615,6 +615,7 @@ body.menu-open {
   font: 500 18vw/0.8 var(--f-sans);
   letter-spacing: -0.045em;
 }
+.hero__first { font: inherit; } /* prénom : masqué sur mobile */
 .trail {
   position: absolute;
   inset: 0;
@@ -2429,10 +2430,12 @@ html.is-preloading .preloader {
     width: 118%;
     max-width: 640px;
   }
+  /* Mobile : seulement « yanga », ajusté à toute la largeur */
+  .hero__first { display: none; }
   .hero__foot {
     left: var(--gutter);
     right: var(--gutter);
-    bottom: var(--gutter);
+    bottom: calc(var(--name-h, 40vw) + 14px); /* au-dessus du nom */
     grid-template-columns: 1fr;
   }
   .hero__roles {
