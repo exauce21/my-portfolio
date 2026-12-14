@@ -111,6 +111,9 @@
     'Prestations': 'Services',
     'Projets sélectionnés': 'Selected projects',
     'Survolez un projet pour en faire défiler les visuels.': 'Hover over a project to flip through its visuals.',
+    'Projets réalisés en 2025–2026. Survolez un projet pour en faire défiler les visuels.': 'Projects completed in 2025–2026. Hover over a project to flip through its visuals.',
+    'Projets sélectionnés · 2025–2026': 'Selected projects · 2025–2026',
+    'Index des projets · 2025–2026': 'Project index · 2025–2026',
     'Voir les': 'See all',
     'projets': 'projects',
     '· Site web': '· Website',
@@ -215,7 +218,7 @@
 
     /* Page projets */
     'Index des projets': 'Project index',
-    'Identités visuelles, web design et développement : une sélection de projets menés pour des marques en Afrique, en Europe et en Amérique du Nord.': 'Visual identities, web design and development: a selection of projects for brands in Africa, Europe and North America.',
+    'Identités visuelles, web design et développement : une sélection de projets menés en 2025–2026 pour des marques en Afrique, en Europe et en Amérique du Nord.': 'Visual identities, web design and development: a selection of projects completed in 2025–2026 for brands in Africa, Europe and North America.',
     'Identité visuelle': 'Visual identity',
     'Filtrer les projets': 'Filter projects',
     'Tout': 'All',
