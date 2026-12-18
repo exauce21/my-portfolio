@@ -435,15 +435,6 @@ a.nav__item:focus-visible {
   display: inline-block;
   white-space: pre;
 }
-.nav__item[aria-current="page"]::before,
-.nav__brand::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  flex: none;
-}
 .nav__lang {
   justify-content: flex-end;
 }
