@@ -147,6 +147,23 @@ window.PORTFOLIO = (function () {
       hasWeb: true
     },
     {
+      slug: 'amc',
+      kind: 'brand',
+      name: 'Africa Music & Charts',
+      client: 'Africa Music & Charts',
+      sector: 'Musique - Certifications',
+      tags: ['brand', 'ui'],
+      images: 10,
+      summary: 'Faire briller les musiques africaines : l’identité et l’interface d’un organisme de certification musicale en Afrique francophone.',
+      description: [
+        'Africa Music & Charts délivre les certifications officielles de l’Afrique francophone et place ses artistes au cœur de l’industrie musicale mondiale. J’ai conçu son identité visuelle : un logotype, une palette bleu et rouge-orangé, des lignes en ondes sonores et un ton porté par quatre valeurs (transparence, reconnaissance, fiabilité, prestige).',
+        'J’ai également conçu l’UI du site : une interface claire pour présenter les classements, les certifications et les artistes, dans la même écriture que l’identité.'
+      ],
+      deliverables: ['Logotype', 'Palette & typographie', 'Univers graphique', 'Réseaux sociaux', 'UI design'],
+      url: 'https://africamusicandcharts.com/',
+      hasWeb: true
+    },
+    {
       slug: 'lift',
       kind: 'brand',
       name: 'Lift Sécurité',
@@ -426,6 +443,15 @@ window.PORTFOLIO = (function () {
       ],
       deliverables: ['Monogram & logotype', 'Typography & colors', 'App icon', 'UI design', 'Development', 'Social media visuals']
     },
+    amc: {
+      sector: 'Music - Certifications',
+      summary: 'Making African music shine: the identity and interface of a music certification body for French-speaking Africa.',
+      description: [
+        'Africa Music & Charts awards the official certifications for French-speaking Africa and puts its artists at the heart of the global music industry. I designed its visual identity: a logotype, a blue and red-orange palette, sound-wave lines and a tone built on four values (transparency, recognition, reliability, prestige).',
+        'I also designed the website UI: a clear interface presenting charts, certifications and artists, in the same language as the identity.'
+      ],
+      deliverables: ['Logotype', 'Palette & typography', 'Graphic universe', 'Social media', 'UI design']
+    },
     anasa: {
       sector: 'Pilates & wellness',
       summary: 'A minimal, sensory identity for a Pilates & wellness studio.',
@@ -582,7 +608,7 @@ window.PORTFOLIO = (function () {
   }
 
   /* Sélection affichée sur la page d'accueil */
-  var featured = ['tee', 'sephis', 'samir', 'davidbanga', 'anasa', 'acquire', 'lift', 'skda', 'oxavents'];
+  var featured = ['tee', 'sephis', 'samir', 'amc', 'oxavents', 'lift', 'skda', 'anasa', 'gsf'];
 
   /* ---------- Helpers ---------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
