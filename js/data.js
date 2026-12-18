@@ -608,7 +608,7 @@ window.PORTFOLIO = (function () {
   }
 
   /* Sélection affichée sur la page d'accueil */
-  var featured = ['tee', 'sephis', 'samir', 'davidbanga', 'anasa', 'amc', 'lift', 'skda', 'oxavents'];
+  var featured = ['tee', 'sephis', 'samir', 'amc', 'oxavents', 'lift', 'skda', 'anasa', 'gsf'];
 
   /* ---------- Helpers ---------- */
   function pad(n) { return (n < 10 ? '0' : '') + n; }
