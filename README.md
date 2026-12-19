@@ -1,4 +1,4 @@
-# 🚀 Portfolio Personnel — Exaucé Yanga
+# 🚀 Portfolio Personnel - Exaucé Yanga
 > Développeur Full Stack / Web & Brand Designer
 
 Bienvenue sur le dépôt de mon portfolio officiel ! Ce site présente mes projets, mon parcours et l'alliance de mes compétences techniques en développement et créatives en design d'interfaces.
