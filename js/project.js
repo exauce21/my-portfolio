@@ -72,7 +72,7 @@
     relatedHTML = '<section class="related container"><div class="label-row mono"><span>Projets liés</span><span>' + p.related.length + '</span></div>' +
       '<ol class="works__list" data-preview-host>' + p.related.map(P.bySlug).filter(Boolean).map(function (r) {
         return '<li class="work" data-slug="' + r.slug + '"><a class="work__link" href="' + P.href(r) + '">' +
-          '<span class="work__idx mono">' + r.number + '</span><span class="work__name">' + EY.esc(r.name) + '</span>' +
+          '<span class="work__name">' + EY.esc(r.name) + '</span>' +
           '<span class="work__sector">' + EY.esc(r.sector) + '</span>' + EY.tagsHTML(r.tags) +
           '<svg class="work__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 4.5 11.5 11.5M11.5 5.5v6h-6" stroke="currentColor" stroke-width="1.2"/></svg></a></li>';
       }).join('') + '</ol></section>';
