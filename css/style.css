@@ -2472,13 +2472,40 @@ html.is-preloading .preloader {
     text-align: left;
     color: var(--muted);
   }
+  /* Mobile : nom + flèche, puis secteur, puis tags, sur toute la largeur */
   .work__link {
-    grid-template-columns: 52px minmax(0, 1fr) 16px;
+    grid-template-columns: minmax(0, 1fr) 16px;
+    align-items: start;
     row-gap: 8px;
+    padding: 18px 0 20px;
+  }
+  .work__name {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: clamp(26px, 7.6vw, 34px);
+    line-height: 1.05;
+  }
+  .work__arrow {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    width: 16px;
+    height: 16px;
+  }
+  .work__sector {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .work__sector:empty {
+    display: none;
   }
   .work__link .tags {
-    grid-column: 2 / span 2;
-    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 2px;
   }
   .work__thumb {
     display: none;
